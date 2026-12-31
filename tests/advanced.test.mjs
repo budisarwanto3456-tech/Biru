@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {addVersion,restoreVersion,lockNote,unlockNote,readAttachment,attachmentBlob,taskLines,fileName} from '../app/advanced-model.ts';
+import {validWorkspace} from '../worker/api.mjs';
+const note={id:'n',title:'Judul rahasia',body:'<p>Isi rahasia</p>',tags:['privat'],tasks:[{id:'t',text:'Tugas rahasia',done:false}],folder:'',pinned:false,updated:1,eventDate:'2027-01-02',reminderAt:12345};
+test('AES-GCM lock removes all private fields; wrong password fails; unlock round trips',async()=>{
+ const original={...note,versions:addVersion(note),attachments:[await readAttachment(new File(['secret file'],'rahasia.txt',{type:'text/plain'}),'a')]};
+ const locked={...original,...await lockNote(original,'Password kuat 123')};
+ const serialized=JSON.stringify(locked);assert.ok(!serialized.includes('rahasia'));assert.ok(!locked.eventDate&&!locked.reminderAt);assert.equal(locked.tasks.length,0);assert.equal(locked.versions.length,0);assert.equal(locked.attachments.length,0);assert.ok(validWorkspace({notes:[locked],folders:[]}));
+ await assert.rejects(unlockNote(locked,'wrong password'),/Kata sandi salah/);
+ const restored={...locked,...await unlockNote(locked,'Password kuat 123')};assert.equal(restored.body,original.body);assert.deepEqual(restored.tasks,original.tasks);assert.deepEqual(restored.attachments,original.attachments);assert.deepEqual(restored.versions,original.versions);assert.equal(restored.eventDate,original.eventDate);assert.ok(!restored.locked);
+});
+test('locked payload rejects plaintext, malformed data, too large histories',async()=>{const locked={...note,...await lockNote(note,'password-123')};assert.equal(validWorkspace({notes:[{...locked,body:'leak'}],folders:[]}),false);assert.equal(validWorkspace({notes:[{...locked,locked:{...locked.locked,iv:'invalid'}}],folders:[]}),false);assert.equal(validWorkspace({notes:[{...note,versions:Array(9).fill(addVersion(note)[0])}],folders:[]}),false)});
+test('versions keep latest eight and restore with backup',()=>{let n={...note};for(let i=0;i<12;i++)n={...n,title:'Edit '+i,versions:addVersion(n,i)};assert.equal(n.versions.length,8);const old=n.versions.at(-1);const result=restoreVersion(n,old);assert.equal(result.title,old.title);assert.equal(result.versions[0].title,n.title);assert.equal(addVersion({...note,body:'x'.repeat(400000)}).length,0)});
+test('attachments round trip, reject executable and oversized data',async()=>{const a=await readAttachment(new File(['hello'],'doc.txt',{type:'text/plain'}),'id');assert.equal(await attachmentBlob(a).text(),'hello');assert.ok(validWorkspace({notes:[{...note,attachments:[a]}],folders:[]}));assert.equal(validWorkspace({notes:[{...note,attachments:[{...a,size:100}]}],folders:[]}),false);await assert.rejects(readAttachment(new File(['x'],'evil.html',{type:'text/html'}),'x'));await assert.rejects(readAttachment(new File([new Uint8Array(1048577)],'big.pdf',{type:'application/pdf'}),'x'));assert.equal(fileName('Judul / contoh'),'Judul - contoh');assert.deepEqual(taskLines(note.tasks),['- [ ] Tugas rahasia'])});
