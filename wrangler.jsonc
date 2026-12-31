@@ -1,0 +1,8 @@
+{
+  "name": "biru-notes",
+  "main": "worker/cloudflare.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true
+}
