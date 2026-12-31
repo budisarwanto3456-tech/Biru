@@ -26,16 +26,9 @@ export function validWorkspace(w){
   for(const f of w.folders){if(!f||!isString(f.id,512)||!f.id||folderIds.has(f.id)||!isString(f.name,10000)||!isString(f.color,100)||(f.parent!==undefined&&!isString(f.parent,512)))return false;folderIds.add(f.id)}
   return true;
 }
-function identity(req){
-  const id=req.headers.get('oai-authenticated-user-id');if(!id||id.length>512)return null;
-  const email=req.headers.get('oai-authenticated-user-email')||'';
-  let name=req.headers.get('oai-authenticated-user-full-name')||'';
-  if(req.headers.get('oai-authenticated-user-full-name-encoding')==='percent-encoded-utf-8')try{name=decodeURIComponent(name)}catch{}
-  return {id,name:name||email||'Akun pribadi',email};
-}
-export async function syncApi(request,env,queryFactory=neon){
+export async function syncApi(request,env,queryFactory=neon,user=null){
   if(request.method!=='POST')return json({error:'Method not allowed'},405);
-  const user=identity(request);if(!user)return json({error:'Silakan masuk ke akun ChatGPT.'},401);
+  if(!user)return json({error:'Silakan masuk ke akun Biru.'},401);
   const origin=request.headers.get('origin');
   if((origin&&origin!==new URL(request.url).origin)||request.headers.get('sec-fetch-site')==='cross-site')return json({error:'Forbidden'},403);
   if(!env.DATABASE_URL)return json({error:'Database belum terhubung.'},503);

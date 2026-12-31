@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {syncApi,validWorkspace} from '../worker/api.mjs';
+import {syncApi as rawSyncApi,validWorkspace} from '../worker/api.mjs';
 import {digests,mergeWorkspaces,same} from '../app/cloud-model.ts';
 const n={id:'note1',title:'Old',body:'<p>Old</p>',folder:'',tags:[],pinned:false,updated:1,tasks:[]};
 const base={notes:[n],folders:[]};
@@ -17,6 +17,9 @@ const fakeDatabase=()=>{
  };
 };
 const env={DATABASE_URL:'mock'};
+// Fixture injects a verified identity directly, never via HTTP headers.
+const syncApi=(req,env,db)=>{const id=req.headers.get('oai-authenticated-user-id');return rawSyncApi(req,env,db,id?{id,email:id+'@example.test',name:id}:null)};
+test('raw identity headers are not authentication',async()=>{assert.equal((await rawSyncApi(makeRequest({action:'read'},'alice'),env,fakeDatabase())).status,401)});
 test('deny missing identity and cross-origin mutation',async()=>{const db=fakeDatabase();assert.equal((await syncApi(makeRequest({action:'read'}),env,db)).status,401);assert.equal((await syncApi(makeRequest({action:'write',expectedVersion:0,workspace:base},'alice','https://untrusted.test'),env,db)).status,403)});
 test('cloud data isolated by authenticated user, stale version rejected',async()=>{const db=fakeDatabase();const write=await syncApi(makeRequest({action:'write',expectedVersion:0,workspace:base},'alice'),env,db);assert.equal(write.status,200);assert.equal((await write.json()).version,1);const other=await syncApi(makeRequest({action:'read',knownVersion:0},'bob'),env,db);assert.equal((await other.json()).version,0);const read=await syncApi(makeRequest({action:'read',knownVersion:0},'alice'),env,db);assert.deepEqual((await read.json()).workspace,base);assert.equal((await syncApi(makeRequest({action:'write',expectedVersion:0,workspace:edit('stale')},'alice'),env,db)).status,409);const update=await syncApi(makeRequest({action:'write',expectedVersion:1,workspace:edit('updated')},'alice'),env,db);assert.equal((await update.json()).version,2);const unchanged=await syncApi(makeRequest({action:'read',knownVersion:2},'alice'),env,db);assert.equal((await unchanged.json()).workspace,null)});
 test('malformed records rejected',async()=>{assert.ok(validWorkspace(base));assert.equal(validWorkspace({notes:[n,n],folders:[]}),false);assert.equal((await syncApi(makeRequest({action:'write',expectedVersion:0,workspace:{notes:[{id:'bad'}],folders:[]}},'alice'),env,fakeDatabase())).status,400)});
