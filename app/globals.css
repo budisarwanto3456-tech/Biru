@@ -399,3 +399,251 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outl
 .p7-preferences{display:flex;flex-direction:column;gap:13px;margin-bottom:16px}.p7-accent-list{display:flex;gap:6px;flex-wrap:wrap}.p7-accent-list button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 11px;font-size:13px;color:var(--text)}.p7-accent-list button.active{border-color:var(--blue);color:var(--blue);background:var(--soft)}.p7-accent-list i{width:15px;height:15px;border-radius:50%}
 .app.accent-teal{--blue:#0b8a87;--soft:#e2f6f2}.app.dark.accent-teal{--blue:#5bd5ce;--soft:#20413d}.app.accent-violet{--blue:#7656c9;--soft:#f0eafd}.app.dark.accent-violet{--blue:#bdabff;--soft:#3a3154}.accent-teal .primary,.accent-teal .add-fab,.accent-teal .brand-icon{background:linear-gradient(130deg,#117f86,#23b7ad)}.accent-violet .primary,.accent-violet .add-fab,.accent-violet .brand-icon{background:linear-gradient(130deg,#7050c9,#a284ef)}.font-serif .smart-prose{font-family:Georgia,'Times New Roman',serif}.font-mono .smart-prose{font-family:ui-monospace,monospace}.size-compact .smart-prose{font-size:14px}.size-large .smart-prose{font-size:19px}.smart-inserts{flex-wrap:wrap}
 @media(max-width:540px){.p7-panel,.p7-drawing{padding:12px}.p7-draw-tools{gap:5px}.p7-colors button{width:23px;height:23px}.p7-draw-tools label{flex-basis:100%}.p7-row{align-items:flex-start}}
+
+/* Compact interface — standard app density, scroll without visible tracks. */
+html,body,.app,.sidebar,.editor-scroll,.tabs,.task-filter-row,.p7-preview{scrollbar-width:none;scrollbar-gutter:auto}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.app::-webkit-scrollbar,.sidebar::-webkit-scrollbar,.editor-scroll::-webkit-scrollbar,.tabs::-webkit-scrollbar,.task-filter-row::-webkit-scrollbar,.p7-preview::-webkit-scrollbar{display:none;width:0;height:0}
+.app{--sidebar-width:216px;--nav-height:67px;--elevation:0 2px 8px #173b610b,0 5px 18px #275f9b07;font-size:.875rem;grid-template-columns:var(--sidebar-width) minmax(0,1fr)}
+.app.dark{--elevation:0 3px 12px #0002}
+.app.collapsed{grid-template-columns:0 minmax(0,1fr)}
+.sidebar{border-right:0;padding:20px 13px 13px;gap:3px;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
+.sidebar>*{flex-shrink:0}
+.collapsed .sidebar{padding:0}
+.brand{margin:0 0 20px 2px;gap:8px}
+.brand-icon{width:35px;height:35px;border-radius:11px;flex:none}
+.brand-icon svg{width:21px;height:21px}
+.brand strong{font-size:1.5rem;letter-spacing:-.9px}
+.brand small{font-size:.6875rem;margin-top:2px}
+.sidebar-toggle{width:27px!important;height:27px!important}
+.new-side{margin-bottom:13px}
+.primary{font-size:.8125rem;padding:10px 14px;border-radius:11px;gap:6px}
+.primary svg{width:17px;height:17px;flex:none}
+.side-label{margin:10px 8px 4px;font-size:.6875rem;letter-spacing:.5px}
+.side-link{font-size:.8125rem;min-height:36px;padding:8px 9px;gap:8px;border-radius:8px}
+.side-link>svg{width:17px;height:17px}
+.side-folder .side-folder-name{font-size:.8125rem}
+.side-link span:last-child:not(.folder-dot){font-size:.75rem}
+.folder-dot{width:8px;height:8px;border-radius:3px}
+.side-tags{gap:4px;padding:3px 4px}
+.side-tags button,.all-tags button{font-size:.75rem;padding:5px 7px;border-radius:6px}
+.side-bottom{gap:7px;padding-top:11px;font-size:.75rem}
+.avatar{width:33px;height:33px;font-size:.875rem}
+.main{padding-bottom:calc(var(--nav-height) + 25px + env(safe-area-inset-bottom,0px))}
+.hero-inner,.content{max-width:900px}
+.hero{padding:22px 30px 10px}
+.content{padding:8px 30px 22px}
+.workspace{gap:8px}
+.workspace strong{font-size:.875rem}
+.workspace-caption,.cloud-mini{font-size:.6875rem}
+.top-actions{gap:7px}
+.icon-button,.filter-button{width:36px;height:36px}
+.icon-button svg,.filter-button svg{width:18px;height:18px}
+.greeting{margin:15px 0 13px;gap:8px}
+.greeting h1{font-size:clamp(1.375rem,2vw,1.75rem);letter-spacing:-.55px;font-weight:650}
+.hero-count{padding:7px 9px;gap:5px;border-radius:9px;font-size:.6875rem}
+.hero-count strong{font-size:.8125rem}
+.hero-count svg{width:16px;height:16px}
+.search-row{border-radius:13px;padding:5px;gap:5px}
+.searchbox{padding:0 8px;gap:8px}
+.searchbox>svg{width:18px;height:18px;flex:none}
+.searchbox input{font-size:.8125rem;min-width:0;width:100%}
+.search-shortcut{padding:3px 5px;font-size:.6875rem}
+.filter-button{border-radius:10px}
+.filter-menu{top:42px;padding:8px;border-radius:11px;min-width:165px}
+.filter-menu button{padding:8px 5px;font-size:.8125rem}
+.tabs{margin-bottom:14px;gap:5px;padding:3px 0 5px}
+.tabs button{font-size:.75rem;padding:7px 11px;gap:5px}
+.tabs button svg{width:15px;height:15px}
+.section-head{margin-bottom:10px;gap:8px}
+.section-head h2,.settings h2,.subheading{font-size:1rem;letter-spacing:-.15px}
+.section-head p{font-size:.75rem;margin-top:2px}
+.deck-controls{gap:3px}
+.deck-controls .bare{width:29px;height:29px;border-radius:8px}
+.deck-controls .bare svg{width:16px;height:16px}
+.deck-index{font-size:.75rem;margin-right:3px}
+.featured-wrap{padding-top:15px}
+.stack-back{height:45px;border-radius:15px}
+.back-two{top:7px}
+.featured{min-height:154px;padding:14px 17px;border-radius:17px}
+.feature-top{gap:8px}
+.feature-icon{width:32px;height:32px;border-radius:10px}
+.feature-icon svg{width:18px;height:18px}
+.feature-folder{font-size:.75rem}
+.pin-feature{padding:6px;border-radius:8px}
+.pin-feature svg{width:16px;height:16px}
+.featured h3{font-size:1.25rem;letter-spacing:-.3px;margin:8px 0 4px;line-height:1.25}
+.featured p{font-size:.8125rem;line-height:1.4}
+.feature-bottom{margin-top:12px;gap:6px}
+.feature-tags{gap:4px}
+.feature-tags span{font-size:.6875rem;padding:3px 6px;border-radius:5px}
+.open-feature{font-size:.75rem;padding:7px 10px;border-radius:8px}
+.feature-ring{width:185px;height:185px;right:-28px;top:-24px}
+.ring2{width:240px;height:240px;right:-45px;top:-45px}
+.deck-dots{margin:5px 0 12px;height:18px}
+.deck-dots button{height:18px;width:18px}
+.deck-dots button:after{inset:6px}
+.deck-dots button.active{width:25px}
+.deck-dots button.active:after{inset:6px 4px}
+.note-list{gap:7px}
+.note-card{border-radius:12px;padding:11px 12px;gap:10px;align-items:flex-start}
+.note-icon{width:36px;height:36px;border-radius:10px}
+.note-icon svg{width:19px;height:19px}
+.note-folder{font-size:.6875rem;margin-bottom:3px}
+.note-info h3{font-size:.875rem;font-weight:620;line-height:1.35;margin-bottom:3px}
+.note-info p{font-size:.8125rem;line-height:1.4;margin-bottom:6px}
+.note-meta{font-size:.6875rem;gap:4px}
+.note-end{gap:7px}
+.note-actions .bare{width:28px;height:29px;padding:3px}
+.note-actions .bare svg{width:17px;height:17px}
+.list-tags span{font-size:.6875rem;padding:3px 5px;border-radius:5px}
+.grid-view .note-card{min-height:110px;padding:12px}
+.template-shortcut{padding:6px 8px;font-size:.75rem;border-radius:8px}
+.template-shortcut svg,.view-switch svg{width:16px;height:16px}
+.view-switch{padding:2px;border-radius:8px;gap:2px}
+.view-switch button{padding:5px;border-radius:6px}
+.bottom-nav{left:calc(50% + var(--sidebar-width)/2);width:340px;min-height:54px;padding:6px 11px;bottom:14px;border-radius:19px;gap:5px}
+.collapsed .bottom-nav{left:50%}
+.bottom-nav>button:not(.add-fab){min-height:41px;min-width:39px;font-size:.6875rem;gap:3px;padding:5px 3px}
+.bottom-nav>button:not(.add-fab) svg{width:19px;height:19px}
+.bottom-nav>button:not(.add-fab).active:before{border-radius:10px;inset:0 -3px}
+.add-fab{width:49px;height:49px;margin-top:-16px}
+.add-fab svg{width:25px;height:25px}
+.empty{min-height:205px;padding:22px 12px;border-radius:14px;gap:7px}
+.empty-icon{width:62px;height:62px;border-radius:18px}
+.empty-icon>svg{width:31px;height:31px}
+.empty h3{font-size:1rem}
+.empty p{font-size:.8125rem}
+.collection-grid{gap:7px;margin-bottom:16px}
+.collection-card,.folder-card,.folder-tree-row,.activity-row,.setting-row,.settings-profile,.cloud-card{border-radius:12px;padding:12px}
+.collection-card{gap:5px}
+.collection-card strong,.tree-description strong,.folder-card strong,.activity-row strong,.cloud-card-top strong{font-size:.875rem}
+.collection-card>span,.tree-description small{font-size:.75rem}
+.collection-icon,.tree-main .folder-symbol,.cloud-symbol,.folder-symbol{width:34px;height:34px;border-radius:10px}
+.collection-icon svg,.tree-main .folder-symbol svg,.cloud-symbol svg{width:19px;height:19px}
+.folder-tree-row{padding:7px 10px;gap:6px}
+.tree-main{gap:8px}
+.tree-more{width:29px;height:29px}
+.folder-context,.collection-notice,.subfolder-strip{margin-bottom:10px}
+.collection-notice{padding:9px;border-radius:10px;font-size:.8125rem}
+.subfolder-strip button{padding:6px 8px;border-radius:8px;font-size:.75rem}
+.settings-profile{gap:11px;margin-bottom:16px}
+.settings-profile .avatar{width:42px;height:42px}
+.settings>h2{margin-bottom:9px}
+.setting-row,.activity-row{gap:10px;margin-bottom:7px;font-size:.875rem}
+.setting-row>svg:first-child,.activity-row>svg:first-child{width:19px;height:19px;flex:none}
+.settings p,.storage-info,.cloud-card .cloud-detail{font-size:.8125rem}
+.cloud-card{margin-bottom:16px}
+.cloud-sync-button{min-height:35px;margin-top:10px}
+.switch{width:36px;height:21px;padding:3px}
+.switch i{width:15px;height:15px}
+.switch.on i{transform:translateX(15px)}
+.editor-panel{width:min(100%,550px)}
+.editor-header{padding:13px 15px;gap:6px}
+.editor-header strong{font-size:.875rem}
+.editor-header span{margin-top:3px;font-size:.6875rem}
+.editor-scroll{padding:12px;gap:9px}
+.editor-titlecard,.editor-card{border-radius:13px;padding:13px}
+.editor-titlecard{gap:8px}
+.editor-note-icon{width:38px;height:38px;border-radius:11px}
+.editor-note-icon svg{width:19px;height:19px}
+.title-input{font-size:1.125rem;letter-spacing:-.15px}
+.editor-card h3{font-size:.875rem;margin-bottom:8px}
+.editor-date,.folder-select,.edit-tags span{font-size:.75rem}
+.folder-select{padding:5px 7px;border-radius:7px}
+.inline-form{margin-top:7px;gap:6px}
+.inline-form input,.schedule-fields input,.task-create-form input,.task-create-form select,.p7-lock-form input,.p7-preferences select{padding:8px;font-size:.875rem;border-radius:8px}
+.inline-form .icon-button{width:32px;height:32px}
+.task-row{gap:7px;padding:7px 0}
+.task-row input:not([type=checkbox]){font-size:.875rem}
+.editor-footer{padding:9px 12px max(10px,env(safe-area-inset-bottom))}
+.smart-toolbar{gap:3px;padding:4px 0 7px;margin-bottom:7px}
+.smart-tool,.smart-insert{min-width:30px;height:30px;padding:5px;border-radius:7px}
+.smart-tool svg,.smart-insert svg{width:16px;height:16px}
+.smart-insert,.smart-select select{font-size:.75rem}
+.smart-prose{min-height:135px;font-size:1rem;line-height:1.6}
+.size-compact .smart-prose{font-size:.875rem}
+.size-large .smart-prose{font-size:1.1875rem}
+.smart-prose h1{font-size:1.4rem}.smart-prose h2{font-size:1.2rem}.smart-prose h3{font-size:1.05rem}
+.smart-footer{font-size:.6875rem;padding-top:7px}
+.p6-smart{padding:9px;border-radius:12px 12px 0 0}
+.p6-smart-grid{gap:4px}
+.p6-smart-grid button{font-size:.75rem;padding:8px 5px;border-radius:8px;gap:4px}
+.p6-smart-grid button svg{width:17px;height:17px}
+.p6-smart-panel,.p7-panel,.p7-drawing{padding:10px;border-radius:11px}
+.p6-smart-result textarea{font-size:.875rem;padding:8px}
+.p7-head strong{font-size:.875rem}
+.p7-head strong svg{width:17px;height:17px}
+.p7-panel .primary,.p7-panel .secondary,.p7-drawing .primary,.p6-smart-actions button{padding:7px 9px;font-size:.75rem}
+.p7-tools{gap:7px}
+.p7-file{padding:7px 0;gap:6px}
+.p7-preview{padding:9px}
+.p7-lock-form,.p7-preferences{gap:8px}
+.p7-muted,.p7-row small,.p7-lock-form small{font-size:.75rem}
+.productivity-tabs{border-radius:12px;padding:4px;gap:4px;margin-bottom:13px}
+.productivity-tabs button{font-size:.75rem;padding:8px 4px;gap:5px;border-radius:8px}
+.productivity-tabs button svg{width:17px;height:17px}
+.agenda-layout{gap:9px}
+.calendar-card,.day-card,.template-card,.managed-task,.task-create-form,.task-summary>div{border-radius:12px;padding:12px}
+.calendar-header{margin-bottom:11px}
+.calendar-header h2,.day-card h2{font-size:.9375rem}
+.calendar-day{font-size:.8125rem;border-radius:8px}
+.template-grid{gap:7px}
+.template-icon{width:37px;height:37px;border-radius:11px}
+.template-icon svg{width:21px;height:21px}
+.template-card strong,.managed-task-title strong{font-size:.875rem}
+.template-card p,.task-summary>div>span{font-size:.75rem}
+.task-summary{gap:6px}
+.task-summary strong{font-size:1.375rem}
+.task-check{width:21px;height:21px}
+.modal{width:min(100%,350px);padding:18px;border-radius:16px}
+.modal h2{font-size:1.125rem;line-height:1.35}
+.modal p{font-size:.8125rem;margin:7px 0 14px}
+.modal .modal-label{margin:10px 0;font-size:.8125rem}
+.modal .modal-label input,.modal .modal-label select{padding:9px;font-size:.875rem}
+.action-list button{min-height:36px;padding:8px;gap:8px;font-size:.8125rem}
+.action-list button svg{width:17px;height:17px}
+.secondary,.danger{padding:8px 12px;border-radius:8px;font-size:.8125rem}
+.toast{font-size:.8125rem;padding:9px 12px;border-radius:10px;bottom:90px}
+@media(min-width:1100px){.hero,.content{padding-left:34px;padding-right:34px}}
+@media(max-width:900px){.app{--sidebar-width:188px}.sidebar{padding:18px 9px 12px}.hero,.content{padding-left:20px;padding-right:20px}}
+@media(max-width:680px){
+  .app,.app.collapsed{display:block;--nav-height:68px}
+  .hero{padding:calc(17px + env(safe-area-inset-top,0px)) 14px 8px}
+  .content{padding:8px 14px 16px}
+  .greeting{margin:14px 0 12px}
+  .greeting h1{font-size:1.5rem}
+  .icon-button,.filter-button{width:40px;height:40px}
+  .top-actions{gap:5px}
+  .searchbox input{font-size:.875rem}
+  .tabs{gap:5px;margin-bottom:13px}
+  .tabs button{padding:8px 10px;min-height:34px}
+  .featured{min-height:151px;padding:12px 14px}
+  .featured h3{font-size:1.1875rem}
+  .featured p{max-width:100%}
+  .note-card{padding:10px 11px;gap:9px}
+  .note-actions .bare{width:30px;height:34px}
+  .bottom-nav,.collapsed .bottom-nav{left:50%;width:calc(100% - 24px);max-width:350px;bottom:max(11px,env(safe-area-inset-bottom));min-height:56px;padding:6px 9px}
+  .bottom-nav>button:not(.add-fab){min-height:44px}
+  .add-fab{width:50px;height:50px}
+  .editor-panel,.editor-panel.focus-mode{width:100%}
+  .editor-header{padding:11px 10px}
+  .editor-scroll,.editor-panel.focus-mode .editor-scroll{padding:10px}
+  .title-input{font-size:1.125rem}
+  .smart-tool,.smart-insert{min-width:32px;height:34px}
+  .p6-smart-grid button{font-size:.6875rem;padding:8px 3px}
+  .calendar-card,.day-card{padding:10px}
+  .productivity-tabs button{font-size:.6875rem}
+  .settings-profile,.cloud-card,.setting-row{padding:11px}
+  .modal{max-height:calc(100dvh - 30px);overflow-y:auto;scrollbar-width:none}
+}
+@media(max-width:355px){
+ .hero,.content{padding-left:10px;padding-right:10px}
+ .greeting h1{font-size:1.375rem}
+ .note-card{padding:9px 8px;gap:7px}
+ .note-icon{width:33px;height:33px}
+ .note-actions .bare{width:26px}
+ .feature-tags span{max-width:66px}
+ .bottom-nav{gap:3px}
+ .bottom-nav>button:not(.add-fab){min-width:37px;font-size:.625rem}
+ .editor-header .icon-button{width:34px;height:36px}
+}
