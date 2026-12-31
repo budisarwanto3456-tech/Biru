@@ -1,4 +1,4 @@
-const CACHE='biru-notes-p8-glass-sheet';
+const CACHE='biru-notes-p9-account';
 const shell=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
 const isStatic=path=>path.startsWith('/_next/static/')||shell.includes(path);
 const safeResponse=response=>response.ok&&!response.redirected&&response.type!=='opaqueredirect'&&new URL(response.url,self.location.origin).origin===self.location.origin;
@@ -41,4 +41,4 @@ self.addEventListener('fetch',event=>{
     }
   })());
 });
-self.addEventListener('notificationclick',event=>{event.notification.close();const id=event.notification.data?.noteId;event.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});if(windows.length){const client=windows[0];await client.focus();if(id)client.postMessage({type:'OPEN_NOTE',noteId:id})}else await self.clients.openWindow(id?'/?note='+encodeURIComponent(id):'/')})())});
+self.addEventListener('notificationclick',event=>{event.notification.close();const id=event.notification.data?.noteId;event.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});if(windows.length){const client=windows[0];await client.focus();if(id)client.postMessage({type:'OPEN_NOTE',noteId:id,accountId:event.notification.data?.accountId})}else await self.clients.openWindow('/')})())});

@@ -1,40 +1,30 @@
-# Biru Notes — P7
+# Biru Notes — PWA akun pribadi
 
-Aplikasi Notes berbasis PWA menggunakan Next.js 15, TypeScript, Tailwind CSS, Tiptap, IndexedDB, serta backend Cloudflare Worker dan Neon PostgreSQL.
+Aplikasi Notes berbasis PWA menggunakan Next.js 15, TypeScript, Tailwind, Tiptap, IndexedDB, Cloudflare Worker dan Neon PostgreSQL.
 
-## Fitur P1–P7
+## Jalankan
 
-- Catatan rich text, folder, tag, pinned, favorit, arsip, sampah, checklist, pencarian, dan autosave.
-- Sinkronisasi workspace dengan Neon, kalender, agenda, pengingat, prioritas tugas, dan template.
-- Smart Notes: dikte browser, OCR Tesseract, ringkasan lokal, perapian teks, AI perangkat jika tersedia.
-- Kanvas tulisan tangan, lampiran, versi catatan, enkripsi AES-GCM, ekspor Markdown/TXT/PDF melalui cetak, dan personalisasi editor.
-
-## Pengembangan lokal
-
-Gunakan Node.js 22 atau lebih baru (Node.js 22.18+ untuk menjalankan tes TypeScript langsung).
-
+Node.js 22.18+:
 ```bash
 npm ci
-npm run dev
-```
-
-Buka http://localhost:3000. Mode lokal menyimpan catatan di browser. API sinkronisasi tidak otomatis tersedia pada Next.js dev server.
-
-```bash
 node --test tests/*.test.mjs
 npm run build
 ```
+Deploy Cloudflare menggunakan static assets di `out/` dan Worker `worker/cloudflare.mjs`. Build juga menghasilkan bundle Sites lama; keduanya kini menggunakan autentikasi Biru.
 
-Build menghasilkan static export di `out/` dan Worker terbundel di `dist/server/index.js`.
+## Migrasi dan deploy aman
 
-## Backend dan deployment
+1. Backup database Neon / buat branch staging. Jalankan `migrations/0001_workspace.sql` jika tabel workspace belum ada, lalu `migrations/0002_biru_auth.sql` (pgcrypto diperlukan).
+2. Atur secret runtime `DATABASE_URL` pada Worker `biru-notes`, dengan koneksi TLS Neon serta role runtime non-admin yang hanya diberi akses SELECT/INSERT/UPDATE/DELETE pada tabel Biru yang diperlukan; jangan memasukkan URL ke Git atau frontend.
+3. Build command Cloudflare: `npm ci && npm run build`. Deploy command: `npx wrangler deploy`. Atau jalankan kedua command secara lokal dengan akun Cloudflare yang benar. Cek preview/staging dulu.
+4. Setelah login, registrasi, logout, akses API tanpa cookie, dan isolasi dua akun dummy berhasil, nonaktifkan **hanya** policy Cloudflare Access untuk hostname aplikasi Biru. Jangan menonaktifkan Access untuk layanan lainnya. Worker harus tersedia publik untuk shell PWA, tetapi semua API catatan tetap memerlukan sesi sah. Atur WAF/rate limiting untuk /api/auth/* jika tersedia.
+5. Tes instal PWA, login ulang, tutup/buka kembali, catatan tetap sinkron, dan pergantian akun. Jangan melakukan write pada catatan produksi untuk pengujian.
 
-- Buat database Neon yang sesuai, lalu jalankan `migrations/0001_workspace.sql`.
-- Set `DATABASE_URL` sebagai secret runtime Worker; jangan memasukkan koneksi asli ke Git.
-- Backend saat ini menggunakan identitas yang diverifikasi oleh platform ChatGPT Sites. Untuk hosting mandiri, integrasikan autentikasi server-side yang tepercaya sebelum mengaktifkan API; jangan mempercayai header identitas dari klien publik.
-- `.openai/hosting.json` merupakan template kosong. Isi ID project milik deployment yang sah bila menggunakan Sites.
-- Repository ini berisi source code, bukan data catatan, penyimpanan browser, secret, atau konfigurasi produksi.
+## Keamanan & batasan
 
-## Catatan penggunaan
-
-OCR memerlukan unduhan model awal, dikte bergantung pada browser, dan AI perangkat bersifat opsional. Kata sandi catatan terkunci tidak dapat dipulihkan. Lampiran maksimal 1 MB per file dan 2 MB per catatan; workspace cloud maksimal 12 MB. PDF dihasilkan melalui dialog cetak browser.
+- Email digunakan sebagai ID login dengan password minimal 12 karakter. Hash bcrypt cost 12 di Neon (pgcrypto, input SHA-256 ber-domain untuk menghindari batas 72 byte bcrypt). Tidak ada password asli di database. Email belum diverifikasi; reset password/OTP belum tersedia.
+- Token sesi acak 256-bit; hanya hash SHA-256 token disimpan di DB. Cookie Secure + HttpOnly + SameSite=Strict; durasi tetap 30 hari; logout mencabut sesi. API menolak header identitas palsu, mutasi lintas origin, akun stale, dan percobaan login berlebihan.
+- Catatan server terikat ID UUID akun (`biru:UUID`), tidak berdasarkan email yang dikirim klien. IndexedDB, localStorage, metadata sinkronisasi dan pengingat menggunakan ID akun. Sesi harus diperiksa online saat membuka PWA dari keadaan tertutup; aplikasi yang sudah terbuka masih dapat mengedit offline. Cache service worker hanya menyimpan shell/aset, tidak menyimpan API.
+- Workspace lama dengan owner_id Cloudflare/Sites dan data browser lama **tidak** dipindahkan/ditimpa otomatis. Jangan mengaitkan email yang belum diverifikasi ke data lama. Jika diperlukan, migrasikan via prosedur admin setelah pemilik akun diverifikasi dan backup dibuat.
+- Jadwalkan pemeliharaan database oleh admin: hapus sesi kedaluwarsa dan baris biru_auth_limits yang lebih lama dari satu hari. Jangan hapus catatan lama.
+- OCR membutuhkan unduhan model awal, dikte bergantung browser. Kata sandi catatan terkunci tidak dapat dipulihkan. Lampiran maksimal 1 MB per file dan 2 MB per catatan; workspace cloud maksimal 12 MB. PDF melalui dialog cetak.
