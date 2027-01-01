@@ -28,3 +28,8 @@ Deploy Cloudflare menggunakan static assets di `out/` dan Worker `worker/cloudfl
 - Workspace lama dengan owner_id Cloudflare/Sites dan data browser lama **tidak** dipindahkan/ditimpa otomatis. Jangan mengaitkan email yang belum diverifikasi ke data lama. Jika diperlukan, migrasikan via prosedur admin setelah pemilik akun diverifikasi dan backup dibuat.
 - Jadwalkan pemeliharaan database oleh admin: hapus sesi kedaluwarsa dan baris biru_auth_limits yang lebih lama dari satu hari. Jangan hapus catatan lama.
 - OCR membutuhkan unduhan model awal, dikte bergantung browser. Kata sandi catatan terkunci tidak dapat dipulihkan. Lampiran maksimal 1 MB per file dan 2 MB per catatan; workspace cloud maksimal 12 MB. PDF melalui dialog cetak.
+
+## Verifikasi dan pemulihan email
+- Terapkan `migrations/0003_email_verification.sql` pada database Biru sebelum deploy.
+- Atur runtime Worker `RESEND_API_KEY` (secret, sending-only, dibatasi domain) dan `RESEND_FROM` (alamat pengirim terverifikasi). Jangan menyimpan key di git atau frontend.
+- Pendaftaran dan login pertama akun lama memerlukan OTP email; sesi yang telah aktif tetap valid. Pemulihan password hanya untuk email yang telah diverifikasi, dan mencabut sesi lama. OTP berlaku 10 menit, maksimal lima percobaan, resend 60 detik dan batas permintaan server. Rotasi API key membatalkan challenge OTP yang sedang aktif.
