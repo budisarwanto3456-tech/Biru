@@ -1,4 +1,4 @@
-const CACHE='biru-notes-p12-home-profile';
+const CACHE='biru-notes-p13-name-notifications';
 const shell=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
 const isStatic=path=>path.startsWith('/_next/static/')||shell.includes(path);
 const safeResponse=response=>response.ok&&!response.redirected&&response.type!=='opaqueredirect'&&new URL(response.url,self.location.origin).origin===self.location.origin;
