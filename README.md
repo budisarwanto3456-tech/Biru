@@ -33,3 +33,7 @@ Deploy Cloudflare menggunakan static assets di `out/` dan Worker `worker/cloudfl
 - Terapkan `migrations/0003_email_verification.sql` pada database Biru sebelum deploy.
 - Atur runtime Worker `RESEND_API_KEY` (secret, sending-only, dibatasi domain) dan `RESEND_FROM` (alamat pengirim terverifikasi). Jangan menyimpan key di git atau frontend.
 - Pendaftaran dan login pertama akun lama memerlukan OTP email; sesi yang telah aktif tetap valid. Pemulihan password hanya untuk email yang telah diverifikasi, dan mencabut sesi lama. OTP berlaku 10 menit, maksimal lima percobaan, resend 60 detik dan batas permintaan server. Rotasi API key membatalkan challenge OTP yang sedang aktif.
+
+## Foto profil dan banner beranda
+- Foto JPG, PNG, atau WebP maksimal 10 MB dipotong persegi dan dikompres menjadi JPEG 256×256. Foto hanya disimpan pada perangkat untuk akun bersangkutan, bukan di Neon atau payload catatan.
+- Lima banner beranda berputar otomatis setiap lima detik, mendukung gestur geser atau tombol panah keyboard, mengikuti preferensi animasi, dan berhenti saat tab tidak aktif.
