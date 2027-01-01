@@ -1,4 +1,4 @@
-const CACHE='biru-notes-p14-neon-only';
+const CACHE='biru-notes-p15-landing';
 const shell=['/','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
 const isStatic=path=>path.startsWith('/_next/static/')||shell.includes(path);
 const safeResponse=response=>response.ok&&!response.redirected&&response.type!=='opaqueredirect'&&new URL(response.url,self.location.origin).origin===self.location.origin;
@@ -28,7 +28,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url);
-  if(event.request.method!=='GET'||url.origin!==self.location.origin||(!isStatic(url.pathname)&&event.request.mode!=='navigate')||url.pathname.startsWith('/api/')||url.pathname.startsWith('/cdn-cgi/')||['/signin-with-chatgpt','/signout-with-chatgpt','/callback'].includes(url.pathname))return;
+  // Landing page stays outside the app-shell offline navigation fallback.\n  if(url.pathname==='/landing'||url.pathname.startsWith('/landing/'))return;\n  if(event.request.method!=='GET'||url.origin!==self.location.origin||(!isStatic(url.pathname)&&event.request.mode!=='navigate')||url.pathname.startsWith('/api/')||url.pathname.startsWith('/cdn-cgi/')||['/signin-with-chatgpt','/signout-with-chatgpt','/callback'].includes(url.pathname))return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
     if(url.pathname.startsWith('/_next/static/')){const hit=await cache.match(event.request);if(hit)return hit}

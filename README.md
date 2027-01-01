@@ -35,3 +35,9 @@ Deploy Cloudflare menggunakan static assets di `out/` dan Worker `worker/cloudfl
 - Pendaftaran dan login pertama akun lama memerlukan OTP email; sesi yang telah aktif tetap valid. Pemulihan password hanya untuk email yang telah diverifikasi, dan mencabut sesi lama. OTP berlaku 10 menit, maksimal lima percobaan, resend 60 detik dan batas permintaan server. Rotasi API key membatalkan challenge OTP yang sedang aktif.
 
 Preview QA: verify migration, cross-device profile and note persistence on an isolated Neon branch before merge.
+
+## Landing page Biru Notes
+
+- `/landing/` adalah website pengenalan Biru Notes. Semua aset, CSS, dan demo interaktif terdapat di `public/landing/`, sehingga ikut diekspor ke `out/landing/` oleh build Next.js.
+- `/` tetap membuka aplikasi PWA yang sudah terpasang; CTA landing page mengarah ke `/` pada domain yang sama. Manifest, autentikasi, dan database tidak berubah.
+- Setelah Cloudflare membangun commit terbaru, buka `/landing/`. Landing page dapat diakses tanpa login aplikasi; bila Cloudflare Access masih aktif pada hostname, kebijakan tersebut tetap berlaku.
