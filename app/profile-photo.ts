@@ -1,9 +1,8 @@
-// A small, account-scoped device preference. Never part of the notes payload.
+// Read legacy device photo during migration. New photos are persisted only in Neon.
 const key=(accountId:string)=>'biru-profile-photo-v1:'+accountId;
 const maxPhoto=96_000;
 export function validProfilePhoto(value:unknown):value is string{return typeof value==='string'&&value.length<=maxPhoto&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)}
 export function loadProfilePhoto(accountId:string,storage:Pick<Storage,'getItem'>=localStorage):string|null{try{const value=storage.getItem(key(accountId));return validProfilePhoto(value)?value:null}catch{return null}}
-export function saveProfilePhoto(accountId:string,value:string|null,storage:Pick<Storage,'setItem'|'removeItem'>=localStorage){if(value===null)storage.removeItem(key(accountId));else{if(!validProfilePhoto(value))throw Error('Foto tidak valid.');storage.setItem(key(accountId),value)}}
 export async function prepareProfilePhoto(file:File):Promise<string>{
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size===0||file.size>10*1024*1024)throw Error('Pilih foto JPG, PNG atau WebP maksimal 10 MB.');
  const url=URL.createObjectURL(file);
