@@ -1,6 +1,7 @@
 import type {Note,FolderData} from './organize';
-export type Workspace={notes:Note[];folders:FolderData[]};
-export type Digests={notes:Record<string,string>;folders:Record<string,string>};
+import type {AccountSettings} from './account-settings';
+export type Workspace={notes:Note[];folders:FolderData[];settings?:Partial<AccountSettings>};
+export type Digests={notes:Record<string,string>;folders:Record<string,string>;settings?:Record<string,string>};
 export const emptyDigests=():Digests=>({notes:{},folders:{}});
 function canonical(v:unknown):string{
   if(v===null||typeof v!=='object')return JSON.stringify(v)??'null';
@@ -12,8 +13,8 @@ export function sig(item:unknown):string{
   for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822519)}
   return (a>>>0).toString(36)+'-'+(b>>>0).toString(36)+'-'+s.length;
 }
-export function digests(w:Workspace):Digests{return {notes:Object.fromEntries(w.notes.map(n=>[n.id,sig(n)])),folders:Object.fromEntries(w.folders.map(f=>[f.id,sig(f)]))}}
-export function same(a:Digests,b:Digests){return (['notes','folders'] as const).every(k=>Object.keys(a[k]).length===Object.keys(b[k]).length&&Object.keys(a[k]).every(id=>a[k][id]===b[k][id]))}
+export function digests(w:Workspace):Digests{return {notes:Object.fromEntries(w.notes.map(n=>[n.id,sig(n)])),folders:Object.fromEntries(w.folders.map(f=>[f.id,sig(f)])),settings:Object.fromEntries(Object.entries(w.settings||{}).map(([k,v])=>[k,sig(v)]))}}
+export function same(a:Digests,b:Digests){return (['notes','folders','settings'] as const).every(k=>{const x=a[k]||{},y=b[k]||{};return Object.keys(x).length===Object.keys(y).length&&Object.keys(x).every(id=>x[id]===y[id])})}
 function normalize(w:Workspace):Workspace{
   const ids=new Set(w.folders.map(f=>f.id));
   const byId=new Map(w.folders.map(f=>[f.id,f]));
@@ -22,8 +23,19 @@ function normalize(w:Workspace):Workspace{
     while(current){if(seen.has(current)||!ids.has(current))return {...f,parent:''};seen.add(current);current=byId.get(current)?.parent||''}
     return f;
   });
-  return {folders,notes:w.notes.map(n=>n.folder&&!ids.has(n.folder)?{...n,folder:''}:n)};
+  return {...w,folders,notes:w.notes.map(n=>n.folder&&!ids.has(n.folder)?{...n,folder:''}:n)};
 }
+export function mergeSettings(local:Partial<AccountSettings>,remote:Partial<AccountSettings>,base:Record<string,string>,sig:(v:unknown)=>string):Partial<AccountSettings>{
+ const result:Record<string,unknown>={};
+ for(const key of new Set([...Object.keys(local),...Object.keys(remote)])){
+  const l=local[key as keyof AccountSettings],r=remote[key as keyof AccountSettings],old=base[key];
+  if(r===undefined){if(l!==undefined)result[key]=l;continue}
+  if(l===undefined){result[key]=r;continue}
+  result[key]=sig(r)===old&&sig(l)!==old?l:r;
+ }
+ return result;
+}
+
 export function mergeWorkspaces(local:Workspace,remote:Workspace,base:Digests):{workspace:Workspace;conflicts:number}{
   let conflicts=0;
   function merge<T extends {id:string}>(kind:'notes'|'folders',l:T[],r:T[]):T[]{
@@ -47,5 +59,14 @@ export function mergeWorkspaces(local:Workspace,remote:Workspace,base:Digests):{
     }
     return [...out.values()];
   }
-  return {workspace:normalize({notes:merge('notes',local.notes,remote.notes),folders:merge('folders',local.folders,remote.folders)}),conflicts};
+  return {workspace:normalize({notes:merge('notes',local.notes,remote.notes),folders:merge('folders',local.folders,remote.folders),...(local.settings||remote.settings?{settings:mergeSettings(local.settings||{},remote.settings||{},base.settings||{},sig)}:{})}),conflicts};
+}
+
+// On the first cloud-only login, keep uncommitted legacy changes and honor cloud
+// deletions when the old client has a matching sync base. Remote profile fields
+// win over stale device preferences, including an explicitly removed photo.
+export function migrateWorkspace(old:Workspace|null,remote:Workspace|null,base:Digests,defaults:AccountSettings,prefs:Partial<AccountSettings>){
+ const cloud=remote||{notes:[],folders:[]};
+ const result=old?(remote?mergeWorkspaces(old,cloud,base):{workspace:old,conflicts:0}):{workspace:cloud,conflicts:0};
+ return {...result,workspace:{...result.workspace,settings:{...defaults,...prefs,...cloud.settings}}};
 }

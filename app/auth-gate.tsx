@@ -23,7 +23,6 @@ export default function AuthGate({children}:{children:(user:Account,logout:()=>P
   finally{if(id===generation.current)setLoading(false)}
  },[update]);
  useEffect(()=>{
-  try{if(localStorage.getItem('biru-auth-mascot')==='drop')setMascot('drop')}catch{}
   void verify();if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
   const check=()=>{if(!document.hidden&&!submitting.current&&userRef.current)void verify()};
   const changed=()=>{update(null);setLoading(true);void verify()};
@@ -52,7 +51,7 @@ export default function AuthGate({children}:{children:(user:Account,logout:()=>P
   try{const data=await request(purpose==='reset'?'forgot':purpose==='register'?'register':'login',{email,password});if(data.challenge){setChallenge(data.challenge);setCode('');setCountdown(data.resendAfter||60);setNotice('Kode baru telah diminta. Periksa emailmu.')}}catch(e){setError((e as Error).message)}finally{submitting.current=false;setBusy(false)}
  }
  async function logout(){generation.current++;await request('logout',{});generation.current++;update(null);setPassword('');setShowPassword(false);setFocused(null);setError('');setRegister(false);resetFlow();channel.current?.postMessage('changed')}
- function toggleMascot(){const next=mascot==='notebook'?'drop':'notebook';setMascot(next);try{localStorage.setItem('biru-auth-mascot',next)}catch{}}
+ function toggleMascot(){const next=mascot==='notebook'?'drop':'notebook';setMascot(next)}
  function toggleMode(){setRegister(!register);resetFlow()}
  function finish(){if(celebrationTimer.current)clearTimeout(celebrationTimer.current);setCelebrating(false)}
  if(user&&!celebrating)return children(user,logout);

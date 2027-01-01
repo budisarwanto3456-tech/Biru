@@ -5,7 +5,7 @@ function db(){
   if(!dbPromise)dbPromise=new Promise<IDBDatabase>((resolve,reject)=>{
     if(!globalThis.indexedDB){reject(new Error('IndexedDB unavailable'));return}
     const request=indexedDB.open('biru-notes',1);
-    request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('workspace'))request.result.createObjectStore('workspace')};
+    request.onupgradeneeded=()=>{request.transaction?.abort()};
     request.onsuccess=()=>{const instance=request.result;instance.onversionchange=()=>{instance.close();dbPromise=null};resolve(instance)};
     request.onerror=()=>reject(request.error);
     request.onblocked=()=>reject(new Error('Storage upgrade blocked'));
@@ -23,17 +23,17 @@ export async function loadWorkspace<N,F>(accountId:string):Promise<Snapshot<N,F>
   }catch{}
   return legacy;
 }
-// Mirror small workspaces through the original key for compatibility. Larger
-// workspaces are held in IndexedDB; no previous data is deleted during migration.
-export async function persistWorkspace<N,F>(accountId:string,snapshot:Snapshot<N,F>):Promise<void>{
-  let mirrored=false;
-  try{const json=JSON.stringify(snapshot);if(json.length<1_500_000){localStorage.setItem(LEGACY_KEY+':'+accountId,json);mirrored=true}}catch{}
-  try{
-    const connection=await db();
-    await new Promise<void>((resolve,reject)=>{const tx=connection.transaction('workspace','readwrite');tx.objectStore('workspace').put(snapshot,'account:'+accountId);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Storage aborted'))});
-    if(!mirrored){try{localStorage.removeItem(LEGACY_KEY+':'+accountId)}catch{}}
-  }catch(error){
-    if(!mirrored){try{localStorage.setItem(LEGACY_KEY+':'+accountId,JSON.stringify(snapshot));mirrored=true}catch{}}
-    if(!mirrored)throw error;
-  }
+// Migration only. Never save new user content to browser storage.
+export async function clearLegacyWorkspace(accountId:string):Promise<void>{
+ let canClear=true;
+ try{
+   const connection=await db();
+   await new Promise<void>((resolve,reject)=>{const tx=connection.transaction('workspace','readwrite');tx.objectStore('workspace').delete('account:'+accountId);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+ }catch{ /* Keep the legacy merge metadata if an existing DB cannot be cleared. */
+   try{if(globalThis.indexedDB&&typeof indexedDB.databases==='function')canClear=!(await indexedDB.databases()).some(d=>d.name==='biru-notes');else canClear=!globalThis.indexedDB}catch{canClear=false}
+ }
+ if(!canClear)return;
+ for(const key of [LEGACY_KEY,'biru-cloud-sync-v1','biru-ui-v1','biru-profile-name-v1','biru-profile-photo-v1','biru-reminder-seen-v1']){
+   try{localStorage.removeItem(key+':'+accountId)}catch{}
+ }
 }

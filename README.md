@@ -1,6 +1,6 @@
 # Biru Notes — PWA akun pribadi
 
-Aplikasi Notes berbasis PWA menggunakan Next.js 15, TypeScript, Tailwind, Tiptap, IndexedDB, Cloudflare Worker dan Neon PostgreSQL.
+Aplikasi Notes berbasis PWA menggunakan Next.js 15, TypeScript, Tailwind, Tiptap, Cloudflare Worker dan Neon PostgreSQL.
 
 ## Jalankan
 
@@ -24,7 +24,7 @@ Deploy Cloudflare menggunakan static assets di `out/` dan Worker `worker/cloudfl
 
 - Email digunakan sebagai ID login dengan password minimal 12 karakter. Hash bcrypt cost 12 di Neon (pgcrypto, input SHA-256 ber-domain untuk menghindari batas 72 byte bcrypt). Tidak ada password asli di database. Email belum diverifikasi; reset password/OTP belum tersedia.
 - Token sesi acak 256-bit; hanya hash SHA-256 token disimpan di DB. Cookie Secure + HttpOnly + SameSite=Strict; durasi tetap 30 hari; logout mencabut sesi. API menolak header identitas palsu, mutasi lintas origin, akun stale, dan percobaan login berlebihan.
-- Catatan server terikat ID UUID akun (`biru:UUID`), tidak berdasarkan email yang dikirim klien. IndexedDB, localStorage, metadata sinkronisasi dan pengingat menggunakan ID akun. Sesi harus diperiksa online saat membuka PWA dari keadaan tertutup; aplikasi yang sudah terbuka masih dapat mengedit offline. Cache service worker hanya menyimpan shell/aset, tidak menyimpan API.
+- Catatan server terikat ID UUID akun (`biru:UUID`), tidak berdasarkan email yang dikirim klien. Neon menjadi satu-satunya penyimpanan permanen untuk catatan, folder, nama, foto profil, tema dan preferensi akun. Saat login pertama setelah pembaruan, data lama dari IndexedDB/localStorage digabung dengan data Neon; cache lama akun dihapus hanya setelah server mengonfirmasi hasil migrasi. Tidak ada penyimpanan catatan baru di browser. Internet diperlukan; perubahan yang belum dikonfirmasi hanya ada di memori halaman, dengan status dan peringatan sebelum keluar. Cache service worker hanya menyimpan shell/aset, tidak menyimpan API. Sesi tetap menggunakan cookie HttpOnly. Foto profil dikompres menjadi JPEG 256×256 dengan batas 96.000 karakter data URI. Tidak diperlukan tabel atau database baru; data preferensi berada di JSON workspace yang sudah terisolasi per akun.
 - Workspace lama dengan owner_id Cloudflare/Sites dan data browser lama **tidak** dipindahkan/ditimpa otomatis. Jangan mengaitkan email yang belum diverifikasi ke data lama. Jika diperlukan, migrasikan via prosedur admin setelah pemilik akun diverifikasi dan backup dibuat.
 - Jadwalkan pemeliharaan database oleh admin: hapus sesi kedaluwarsa dan baris biru_auth_limits yang lebih lama dari satu hari. Jangan hapus catatan lama.
 - OCR membutuhkan unduhan model awal, dikte bergantung browser. Kata sandi catatan terkunci tidak dapat dipulihkan. Lampiran maksimal 1 MB per file dan 2 MB per catatan; workspace cloud maksimal 12 MB. PDF melalui dialog cetak.
@@ -34,6 +34,4 @@ Deploy Cloudflare menggunakan static assets di `out/` dan Worker `worker/cloudfl
 - Atur runtime Worker `RESEND_API_KEY` (secret, sending-only, dibatasi domain) dan `RESEND_FROM` (alamat pengirim terverifikasi). Jangan menyimpan key di git atau frontend.
 - Pendaftaran dan login pertama akun lama memerlukan OTP email; sesi yang telah aktif tetap valid. Pemulihan password hanya untuk email yang telah diverifikasi, dan mencabut sesi lama. OTP berlaku 10 menit, maksimal lima percobaan, resend 60 detik dan batas permintaan server. Rotasi API key membatalkan challenge OTP yang sedang aktif.
 
-## Foto profil dan banner beranda
-- Foto JPG, PNG, atau WebP maksimal 10 MB dipotong persegi dan dikompres menjadi JPEG 256×256. Foto hanya disimpan pada perangkat untuk akun bersangkutan, bukan di Neon atau payload catatan.
-- Lima banner beranda berputar otomatis setiap lima detik, mendukung gestur geser atau tombol panah keyboard, mengikuti preferensi animasi, dan berhenti saat tab tidak aktif.
+Preview QA: verify migration, cross-device profile and note persistence on an isolated Neon branch before merge.
