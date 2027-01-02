@@ -45,7 +45,7 @@ export default function AuthGate({children}:{children:(user:Account,logout:()=>P
    if(action==='reset'){resetFlow();setRegister(false);setNotice('Kata sandi berhasil diubah. Silakan masuk kembali.');return}
    setPassword('');setCode('');setChallenge('');setCelebrating(true);update(data.user);channel.current?.postMessage('changed');
    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-   celebrationTimer.current=setTimeout(()=>setCelebrating(false),reduce?250:1550);
+   celebrationTimer.current=setTimeout(()=>setCelebrating(false),reduce?300:1850);
   }catch(e){setError((e as Error).message)}finally{submitting.current=false;setBusy(false);setLoading(false)}
  }
  async function resend(){if(countdown>0||submitting.current)return;
@@ -63,19 +63,19 @@ export default function AuthGate({children}:{children:(user:Account,logout:()=>P
  const canSubmit=flow==='forgot'?validEmail:flow==='otp'?code.length===6:flow==='reset'?code.length===6&&validPassword:validEmail&&validPassword;
  const heading=flow==='forgot'?'Lupa kata sandi?':flow==='otp'?'Periksa emailmu':flow==='reset'?'Atur ulang kata sandi':register?'Buat akun baru':'Selamat datang kembali';
  const sub=flow==='forgot'?'Masukkan email akun yang telah diverifikasi.':flow==='otp'?'Masukkan kode 6 digit yang dikirim ke '+email:flow==='reset'?'Jika akun telah diverifikasi, kode akan dikirim ke '+email+'.':register?'Mulai ruang catatan pribadimu.':'Masuk untuk melanjutkan catatanmu.';
- return <main className="biru-auth" data-mode={register?'register':'login'}>
+ return <main className="biru-auth" data-mode={register?'register':'login'} data-flow={flow} data-success={success} data-error={Boolean(error)} data-notice={Boolean(notice)}>
   <div className="biru-auth-shell">
    <section className="biru-auth-stage" aria-label="Biru Notes">
     <i className="biru-auth-cloud a"/><i className="biru-auth-cloud b"/><i className="biru-auth-cloud c"/>
-    <h1 className="biru-auth-brand"><img src="/brand/biru-wordmark.webp" alt="Biru Notes" width={150} height={65}/></h1>
+    <h1 className="biru-auth-brand"><a href="/?landing=1" aria-label="Biru Notes, kembali ke landing page"><img src="/brand/biru-wordmark.webp" alt="Biru Notes" width={150} height={65}/></a></h1>
     {success&&<div className="biru-auth-confetti" aria-hidden="true">{Array.from({length:22},(_,i)=><i key={i} style={{'--x':`${(i*47)%101}%`,'--c':['#fff','#ffce74','#1e64bf','#79e4d0','#f6a6bd'][i%5],'--d':`${i%7*45}ms`,'--drift':`${i%2?35:-35}px`} as React.CSSProperties}/>)}</div>}
     <AuthMascot mood={mood} gaze={gaze}/>
-    <div className="biru-auth-stage-copy"><strong>Tempat ide-ide kecilmu.</strong><p>Catat, simpan, dan temukan kembali hal yang berarti.</p></div>
+
    </section>
    <section className="biru-auth-card" aria-label={success?'Berhasil masuk':register?'Pendaftaran':'Login'}>
     <div className="biru-auth-handle" aria-hidden="true"/>
     {success?<div className="biru-auth-form-content biru-auth-success" role="status">
-      <div className="biru-auth-success-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><circle className="success-ring" cx="32" cy="32" r="28"/><path className="success-tick" d="m18 32 9 9 19-20"/></svg></div>
+
       <h2>{register?'Akunmu siap!':'Senang kamu kembali!'}</h2><p>{register?'Ruang catatan pribadimu sudah tersedia.':'Catatanmu menunggu di beranda.'}</p>
       <button className="biru-auth-submit" onClick={finish}>Buka beranda <ArrowRight size={18}/></button>
      </div>:loading?<div className="biru-auth-form-content"><h2>Sebentar, ya.</h2><div className="biru-auth-status" role="status"><LoaderCircle className="spin" size={19}/> Memeriksa sesi…</div></div>:

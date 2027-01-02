@@ -1,13 +1,7 @@
 'use strict';
-if (matchMedia('(display-mode: standalone)').matches || navigator.standalone || new URLSearchParams(location.search).has('note')) location.replace('/app/'+location.search);
+if (!new URLSearchParams(location.search).has('landing') && (matchMedia('(display-mode: standalone)').matches || navigator.standalone || new URLSearchParams(location.search).has('note'))) location.replace('/app/'+location.search);
 const $=(q)=>document.querySelector(q);
 const $$=(q)=>Array.from(document.querySelectorAll(q));
-const menu=$('#menu-button'),panel=$('#menu-panel');
-function toggleMenu(open){menu.setAttribute('aria-expanded',String(open));panel.hidden=!open}
-menu.addEventListener('click',()=>toggleMenu(panel.hidden));
-panel.addEventListener('click',e=>{if(e.target.closest('a'))toggleMenu(false)});
-document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))toggleMenu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){toggleMenu(false);menu.focus()}});
 const cases={
  pribadi:{title:'Ruang untuk dirimu sendiri',text:'Tulis refleksi, simpan jurnal, dan kumpulkan ide yang ingin kamu ingat.',icon:'◎',className:'personal',chips:['Jurnal','Favorit','Tag'],count:'Catatan pribadi',left:['Catatan belajar','Rangkuman dan ide baru agar mudah dipelajari kembali.','#Belajar'],right:['Pekerjaan','Kelola catatan proyek dan daftar tugas harian.','#Pekerjaan']},
  kerja:{title:'Pekerjaan lebih terarah',text:'Rangkuman meeting, daftar tugas, dan catatan proyek dalam satu tempat.',icon:'▣',className:'',chips:['Folder','Checklist','Pengingat'],count:'Catatan pekerjaan',left:['Jurnal pribadi','Simpan momen dan refleksi yang ingin kamu ingat.','#Jurnal'],right:['Catatan belajar','Kumpulkan rangkuman, ide, dan referensi untuk dipelajari kembali.','#Belajar']},
