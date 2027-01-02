@@ -799,3 +799,12 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.app::-webkit-scrollbar,.sidebar
 .notification-agenda{display:flex;align-items:center;justify-content:center;gap:5px;border-top:1px solid var(--line);width:100%;padding:12px 4px 0;color:var(--blue);font-weight:650;font-size:.79rem}
 .profile-name-form{display:grid;gap:8px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:-5px 0 20px}.profile-name-form label{font-size:.83rem;font-weight:650}.profile-name-form>div{display:flex;gap:7px}.profile-name-form input{min-width:0;flex:1;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px;color:var(--text);font-size:.85rem}.profile-name-form .primary{flex:none;min-width:65px}.profile-name-form .primary:disabled{opacity:.55;cursor:not-allowed}.profile-name-form p{color:var(--muted);font-size:.72rem;margin:0}
 @media(max-width:680px){.notification-toggle{width:38px;height:38px}.header-profile-name{font-size:.9rem}.notification-popover{top:calc(100% + 8px);border-radius:15px}}
+
+/* Smart Notes recording feedback – no animation when idle or reduced motion. */
+.p6-voice-meter{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:9px 0 12px;border:1px solid #a6d6f27a;border-radius:14px;background:linear-gradient(135deg,#eefaff,#dbefff);color:#17538b;font-size:12px}
+.p6-voice-meter strong{font-size:20px;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:#075b9e}
+.voice-bars{display:flex;align-items:center;gap:3px;height:28px;min-width:50px}.voice-bars i{width:4px;height:16px;border-radius:4px;background:linear-gradient(#72c6ff,#0878d9);transform:scaleY(.45)}
+.voice-bars.recording i{animation:biru-voice-wave .7s ease-in-out infinite alternate}
+@keyframes biru-voice-wave{from{transform:scaleY(.35)}to{transform:scaleY(1.6)}}
+.p6-ai-toggle{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}.p6-ai-toggle input{accent-color:#1687d7}
+@media(prefers-reduced-motion:reduce){.voice-bars.recording i{animation:none;transform:scaleY(1)}}

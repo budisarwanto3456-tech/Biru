@@ -46,7 +46,7 @@ async function imageAsData(file:File){
 function Tool({icon:Icon,label,active=false,disabled=false,run}:{icon:LucideIcon;label:string;active?:boolean;disabled?:boolean;run:()=>void}){
   return <button type="button" className={'smart-tool '+(active?'tool-active':'')} aria-label={label} aria-pressed={active} title={label} disabled={disabled} onMouseDown={e=>e.preventDefault()} onClick={run}><Icon size={19} strokeWidth={1.8}/></button>
 }
-export default function SmartEditor({initialHTML,onChange,onNotify}:{initialHTML:string;onChange:(html:string)=>void;onNotify:(msg:string)=>void}){
+export default function SmartEditor({initialHTML,onChange,onNotify,accountId}:{accountId:string;initialHTML:string;onChange:(html:string)=>void;onNotify:(msg:string)=>void}){
   const input=useRef<HTMLInputElement>(null),wrap=useRef<HTMLDivElement>(null),changeRef=useRef(onChange),notifyRef=useRef(onNotify);
   const [drawing,setDrawing]=useState(false);
   const [popup,setPopup]=useState<'table'|'link'|null>(null),[rows,setRows]=useState(3),[cols,setCols]=useState(3),[linkValue,setLinkValue]=useState(''),[linkError,setLinkError]=useState(''),[imageBusy,setImageBusy]=useState(false),[tick,refresh]=useState(0);
@@ -88,7 +88,7 @@ export default function SmartEditor({initialHTML,onChange,onNotify}:{initialHTML
   const text=editor.getText().trim(),words=text?text.split(/\s+/u).length:0;
   const imageCount=(()=>{let count=0;editor.state.doc.descendants(node=>{if(node.type.name==='image')count++});return count})();
   return <div className="smart-editor" ref={wrap} onKeyDown={e=>{if(e.key==='Escape'&&popup){e.stopPropagation();setPopup(null);editor.commands.focus()}}}>
-    <SmartTools getText={()=>{const {from,to}=editor.state.selection;return from!==to?editor.state.doc.textBetween(from,to,'\n'):editor.getText({blockSeparator:'\n'})}} onInsert={value=>{editor.chain().focus('end').insertContentAt(editor.state.doc.content.size,textContent(value)).run();onNotify('Hasil ditambahkan ke catatan')}} onNotify={onNotify}/>
+    <SmartTools accountId={accountId} getText={()=>{const {from,to}=editor.state.selection;return from!==to?editor.state.doc.textBetween(from,to,'\n'):editor.getText({blockSeparator:'\n'})}} onInsert={value=>{editor.chain().focus('end').insertContentAt(editor.state.doc.content.size,textContent(value)).run();onNotify('Hasil ditambahkan ke catatan')}} onNotify={onNotify}/>
     <div className="smart-toolbar" role="toolbar" aria-label="Format catatan">
       <div className="smart-tools-line">
         <div className="smart-group">
