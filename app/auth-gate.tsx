@@ -2,6 +2,7 @@
 import {useCallback,useEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
 import {LoaderCircle,Mail,LockKeyhole,Eye,EyeOff,Check,ArrowRight,RefreshCw,AlertCircle} from './biru-icons';
 import AuthMascot,{type MascotMood} from './auth-mascot';
+import {emailCaretGaze} from './mascot-gaze';
 import type {Account} from './use-cloud-sync';
 async function request(path:string,body?:object){
  const r=await fetch('/api/auth/'+path,{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:body?{'content-type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)});
@@ -11,6 +12,7 @@ async function request(path:string,body?:object){
 }
 export default function AuthGate({children}:{children:(user:Account,logout:()=>Promise<void>)=>ReactNode}){
  const [user,setUser]=useState<Account|null>(null),[loading,setLoading]=useState(true),[register,setRegister]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[email,setEmail]=useState(''),[password,setPassword]=useState('');
+ const [gaze,setGaze]=useState(0);
  const [focused,setFocused]=useState<'email'|'password'|null>(null),[showPassword,setShowPassword]=useState(false),[celebrating,setCelebrating]=useState(false);
  const [flow,setFlow]=useState<'credentials'|'forgot'|'otp'|'reset'>('credentials'),[challenge,setChallenge]=useState(''),[purpose,setPurpose]=useState<'register'|'verify'|'reset'>('register'),[code,setCode]=useState(''),[countdown,setCountdown]=useState(0),[notice,setNotice]=useState('');
  const submitting=useRef(false), celebrationTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -55,7 +57,7 @@ export default function AuthGate({children}:{children:(user:Account,logout:()=>P
  function finish(){if(celebrationTimer.current)clearTimeout(celebrationTimer.current);setCelebrating(false)}
  if(user&&!celebrating)return children(user,logout);
  const success=Boolean(user&&celebrating);
- const mood:MascotMood=success?'happy':busy||loading?'thinking':error?'error':focused==='password'?(showPassword?'peek':'privacy'):focused==='email'?'email':'idle';
+ const mood:MascotMood=success?'happy':busy||loading?'thinking':focused==='password'?(showPassword?'peek':'privacy'):focused==='email'?'email':error?'error':'idle';
  const validEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
  const validPassword=password.length>=12&&password.length<=128;
  const canSubmit=flow==='forgot'?validEmail:flow==='otp'?code.length===6:flow==='reset'?code.length===6&&validPassword:validEmail&&validPassword;
@@ -67,7 +69,7 @@ export default function AuthGate({children}:{children:(user:Account,logout:()=>P
     <i className="biru-auth-cloud a"/><i className="biru-auth-cloud b"/><i className="biru-auth-cloud c"/>
     <h1 className="biru-auth-brand"><img src="/brand/biru-wordmark.webp" alt="Biru Notes" width={150} height={65}/></h1>
     {success&&<div className="biru-auth-confetti" aria-hidden="true">{Array.from({length:22},(_,i)=><i key={i} style={{'--x':`${(i*47)%101}%`,'--c':['#fff','#ffce74','#1e64bf','#79e4d0','#f6a6bd'][i%5],'--d':`${i%7*45}ms`,'--drift':`${i%2?35:-35}px`} as React.CSSProperties}/>)}</div>}
-    <AuthMascot mood={mood}/>
+    <AuthMascot mood={mood} gaze={gaze}/>
     <div className="biru-auth-stage-copy"><strong>Tempat ide-ide kecilmu.</strong><p>Catat, simpan, dan temukan kembali hal yang berarti.</p></div>
    </section>
    <section className="biru-auth-card" aria-label={success?'Berhasil masuk':register?'Pendaftaran':'Login'}>
@@ -81,7 +83,7 @@ export default function AuthGate({children}:{children:(user:Account,logout:()=>P
       <h2>{heading}</h2>
       <p>{sub}</p>
       <form onSubmit={submit}>
-       {(flow==='credentials'||flow==='forgot')&&<div className="biru-auth-input-group"><label htmlFor="biru-auth-email">Email</label><div className="biru-auth-field"><Mail size={19}/><input id="biru-auth-email" type="email" autoComplete="email" required value={email} onChange={e=>{setEmail(e.target.value);setError('')}} onFocus={()=>setFocused('email')} onBlur={()=>setFocused(null)} maxLength={254} placeholder="nama@email.com" disabled={busy}/></div></div>}
+       {(flow==='credentials'||flow==='forgot')&&<div className="biru-auth-input-group"><label htmlFor="biru-auth-email">Email</label><div className="biru-auth-field"><Mail size={19}/><input id="biru-auth-email" type="text" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} required pattern="[^\s@]+@[^\s@]+\.[^\s@]+" value={email} onChange={e=>{setEmail(e.target.value);setError('');setGaze(emailCaretGaze(e.currentTarget))}} onFocus={e=>{setFocused('email');setGaze(emailCaretGaze(e.currentTarget))}} onSelect={e=>setGaze(emailCaretGaze(e.currentTarget))} onKeyUp={e=>setGaze(emailCaretGaze(e.currentTarget))} onClick={e=>setGaze(emailCaretGaze(e.currentTarget))} onBlur={()=>setFocused(null)} maxLength={254} placeholder="nama@email.com" disabled={busy}/></div></div>}
        {(flow==='otp'||flow==='reset')&&<div className="biru-auth-input-group"><label htmlFor="biru-auth-code">Kode verifikasi</label><input className="biru-auth-otp" id="biru-auth-code" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" required value={code} onChange={e=>{setCode(e.target.value.replace(/[^0-9]/g,'').slice(0,6));setError('')}} placeholder="000000" disabled={busy}/></div>}
        {(flow==='credentials'||flow==='reset')&&<div className="biru-auth-input-group"><label htmlFor="biru-auth-password">{flow==='reset'?'Kata sandi baru':'Kata sandi'}</label><div className="biru-auth-field password"><LockKeyhole size={18}/><input id="biru-auth-password" type={showPassword?'text':'password'} autoComplete={register||flow==='reset'?'new-password':'current-password'} minLength={12} maxLength={128} required value={password} onChange={e=>{setPassword(e.target.value);setError('')}} onFocus={()=>setFocused('password')} onBlur={()=>setFocused(null)} placeholder="Minimal 12 karakter" aria-describedby={register?'biru-password-rule':undefined} disabled={busy}/><button className="biru-auth-eye-toggle" type="button" aria-label={showPassword?'Sembunyikan kata sandi':'Tampilkan kata sandi'} aria-pressed={showPassword} aria-controls="biru-auth-password" onPointerDown={e=>e.preventDefault()} onFocus={()=>setFocused('password')} onBlur={()=>setFocused(null)} onClick={()=>{setShowPassword(!showPassword);setFocused('password')}} disabled={busy}>{showPassword?<EyeOff size={19}/>:<Eye size={19}/>}</button></div></div>}
        {(register&&flow==='credentials'||flow==='reset')&&<div id="biru-password-rule" className="biru-auth-rule" data-valid={validPassword}>{validPassword?<Check size={15}/>:<span aria-hidden="true">○</span>} 12–128 karakter</div>}
