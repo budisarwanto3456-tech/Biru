@@ -1,4 +1,4 @@
-const CACHE='biru-notes-p17-landing';
+const CACHE='biru-notes-p18-landing';
 const shell=['/','/landing/styles.css','/landing/script.js','/landing/assets/biru-icon.png','/landing/assets/hero-glass.webp','/landing/assets/gsap.min.js','/landing/assets/ScrollTrigger.min.js','/app/','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
 const isStatic=path=>path.startsWith('/_next/static/')||shell.includes(path);
 const safeResponse=response=>response.ok&&!response.redirected&&response.type!=='opaqueredirect'&&new URL(response.url,self.location.origin).origin===self.location.origin;
