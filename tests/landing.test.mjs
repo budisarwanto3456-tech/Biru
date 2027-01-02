@@ -17,3 +17,19 @@ test('PWA retains its identity and launches app instead of marketing landing',()
  const manifest=JSON.parse(read('public/manifest.webmanifest'));assert.equal(manifest.id,'/');assert.equal(manifest.start_url,'/app/');assert.equal(manifest.scope,'/');
  const worker=read('public/sw.js');assert.ok(worker.includes("'/app/'"));assert.ok(worker.includes("url.pathname.startsWith('/api/')"));assert.ok(worker.includes("if(path==='/app/'){"));
 });
+test('the three carousel cards have persistent phone frames and no menu toggle',()=>{
+ const html=read('public/landing/index.html'),css=read('public/landing/styles.css'),script=read('public/landing/script.js');
+ assert.ok(!html.includes('id="menu-button"')&&!script.includes('toggleMenu'));
+ assert.match(css,/\.hero-scene>\.device-card,\.hero-scene>\.device-card\[data-slot="0"\]\{border:5px/);
+ assert.match(css,/\.hero-scene>\.device-card::before/);
+ assert.ok(css.includes('biru-ocean-drift 26s')&&css.includes('prefers-reduced-motion'));
+ assert.ok(html.includes('biru-icon-fill')&&html.includes('biru-icon-soft'));
+ assert.ok(script.includes("has('landing')"));
+});
+test('auth logo opens landing even in installed PWA and success medal is in mascot rig',()=>{
+ const gate=read('app/auth-gate.tsx'),mascot=read('app/auth-mascot.tsx');
+ assert.ok(gate.includes('href="/?landing=1"'));
+ assert.ok(mascot.includes('peek-body')&&mascot.includes('biru-mascot-medal')&&mascot.includes('success-tick'));
+ assert.ok(!gate.includes('biru-auth-success-icon'));
+ assert.ok(mascot.includes("addEventListener('pointermove'")&&mascot.includes("addEventListener('pointerdown'")&&mascot.includes("e.pointerType!=='mouse'"));
+});

@@ -75,3 +75,24 @@ body{font-weight:400}.hero h1{font-weight:500;letter-spacing:-.057em}.hero h1 sp
 .brand .biru-wordmark{display:block;width:130px;height:auto;border:0;border-radius:0;box-shadow:none;object-fit:contain}
 .footer-brand .biru-wordmark{width:115px}
 @media(max-width:640px){.brand .biru-wordmark{width:104px;height:auto}.footer-brand .biru-wordmark{width:98px}}
+
+/* Every carousel panel is the same complete iPhone frame, even when offset. */
+.hero-nav{display:grid;grid-template-columns:1fr auto 1fr}
+.hero-nav .brand{justify-self:start}.desktop-nav{justify-self:center}
+.hero::before{inset:-4%;background-position:center;will-change:transform;animation:biru-ocean-drift 26s ease-in-out infinite alternate}
+.hero::after{background:linear-gradient(0deg,#fff 0%,#f5faffed 3%,#d7edff99 8%,transparent 23%),radial-gradient(ellipse at 20% 10%,#d6f7ff60,transparent 70%);animation:none}
+@keyframes biru-ocean-drift{0%{transform:translate3d(-1.6%,-1.2%,0) scale(1.01) rotate(-.7deg)}50%{transform:translate3d(.6%,1.2%,0) scale(1.02) rotate(.3deg)}100%{transform:translate3d(1.6%,-.7%,0) scale(1.01) rotate(.7deg)}}
+.hero-scene>.device-card,.hero-scene>.device-card[data-slot="0"]{border:5px solid #344c5d;outline:1px solid #b9d4e5;border-radius:30px;min-height:var(--phone-height);padding:28px 14px 34px;box-shadow:0 23px 52px #0b3e8d40,0 0 0 3px #e7f3ff53;background:linear-gradient(154deg,#fff,#f6faff 72%,#e3effc);opacity:1}
+.hero-scene>.device-card::before{content:"";position:absolute;width:54px;height:15px;background:#182a3b;left:50%;top:6px;transform:translateX(-50%);border-radius:20px;box-shadow:inset -5px 0 #2b3c4a}
+.hero-scene>.device-card::after{content:"";position:absolute;width:32%;height:4px;background:#263d4e;left:50%;bottom:8px;border-radius:9px;transform:translateX(-50%)}
+.hero-scene>.device-card[data-slot="-3"],.hero-scene>.device-card[data-slot="-2"],.hero-scene>.device-card[data-slot="2"]{opacity:0;visibility:hidden}
+.landing-icon .biru-icon-fill{fill:var(--biru-icon-tint,#8ecbf3)}.landing-icon .biru-icon-soft{fill:var(--biru-icon-light,#dfedfa)}
+.glass-icon,.top-kicker span,.section-kicker i,.mini-icon:not(.light):not(.purple),.phone-plus,.button-icon{--biru-icon-tint:#a8dcff;--biru-icon-light:#e4f6ff38}
+@media(max-width:640px){
+ .hero-nav{grid-template-columns:auto 1fr;gap:9px}
+ .desktop-nav{display:flex;justify-self:end;gap:clamp(7px,2vw,15px);font-size:11px;white-space:nowrap}
+ .hero-scene>.device-card,.hero-scene>.device-card[data-slot="0"]{border-width:4px;border-radius:25px;padding:26px 10px 30px}
+ .hero-scene>.device-card::before{width:45px;height:12px;top:6px}
+}
+@media(max-width:365px){.desktop-nav{font-size:10px;gap:7px}.hero-nav .brand .biru-wordmark{width:92px}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none!important;transform:none;will-change:auto}}
