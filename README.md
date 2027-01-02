@@ -34,8 +34,11 @@ Deploy Cloudflare menggunakan static assets di `out/` dan Worker `worker/cloudfl
 - Atur runtime Worker `RESEND_API_KEY` (secret, sending-only, dibatasi domain) dan `RESEND_FROM` (alamat pengirim terverifikasi). Jangan menyimpan key di git atau frontend.
 - Pendaftaran dan login pertama akun lama memerlukan OTP email; sesi yang telah aktif tetap valid. Pemulihan password hanya untuk email yang telah diverifikasi, dan mencabut sesi lama. OTP berlaku 10 menit, maksimal lima percobaan, resend 60 detik dan batas permintaan server. Rotasi API key membatalkan challenge OTP yang sedang aktif.
 
-### Landing dan ruang catatan
+Preview QA: verify migration, cross-device profile and note persistence on an isolated Neon branch before merge.
+
+## Landing page Biru Notes
 
 - `/` — landing publik, presentasi fitur, dan navigasi menuju aplikasi.
-- `/app/` — login/registrasi dan ruang catatan; ini juga merupakan tujuan peluncuran PWA.
-- Motion menggunakan GSAP ScrollTrigger di desktop, sementara mobile memakai scroll horizontal native dan menghormati preferensi reduced motion. Carousel hero mendukung touch, mouse, keyboard, dan putaran tanpa batas.
+- `/landing/` — tautan lama, dialihkan ke landing utama.
+- `/app/` — login/registrasi dan ruang catatan; tujuan peluncuran PWA.
+- GSAP ScrollTrigger untuk motion desktop; mobile menggunakan swipe native dan menghormati reduced motion.
