@@ -38,6 +38,7 @@ Preview QA: verify migration, cross-device profile and note persistence on an is
 
 ## Landing page Biru Notes
 
-- `/landing/` adalah website pengenalan Biru Notes. Semua aset, CSS, dan demo interaktif terdapat di `public/landing/`, sehingga ikut diekspor ke `out/landing/` oleh build Next.js.
-- `/` tetap membuka aplikasi PWA yang sudah terpasang; CTA landing page mengarah ke `/` pada domain yang sama. Manifest, autentikasi, dan database tidak berubah.
-- Setelah Cloudflare membangun commit terbaru, buka `/landing/`. Landing page dapat diakses tanpa login aplikasi; bila Cloudflare Access masih aktif pada hostname, kebijakan tersebut tetap berlaku.
+- `/` — landing publik, presentasi fitur, dan navigasi menuju aplikasi.
+- `/landing/` — tautan lama, dialihkan ke landing utama.
+- `/app/` — login/registrasi dan ruang catatan; tujuan peluncuran PWA.
+- GSAP ScrollTrigger untuk motion desktop; mobile menggunakan swipe native dan menghormati reduced motion.
