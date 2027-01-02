@@ -39,6 +39,6 @@ Preview QA: verify migration, cross-device profile and note persistence on an is
 ## Landing page Biru Notes
 
 - `/` — landing publik, presentasi fitur, dan navigasi menuju aplikasi.
-- `/landing/` — tautan lama, dialihkan ke landing utama.
+- `/landing/` — landing asli yang sama; HTML/CSS/JS berada di `public/landing/` dan disalin saat build ke root.
 - `/app/` — login/registrasi dan ruang catatan; tujuan peluncuran PWA.
 - GSAP ScrollTrigger untuk motion desktop; mobile menggunakan swipe native dan menghormati reduced motion.
