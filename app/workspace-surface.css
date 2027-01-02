@@ -1,0 +1,85 @@
+/* Biru workspace only: a light, polished glass surface without expensive blur. */
+.app {
+  --workspace-glass: linear-gradient(145deg,#fff 0%,#f9fcff 42%,#edf7ff 100%);
+  --workspace-glass-border: #dcebf8;
+  --workspace-glass-shadow: inset 0 1px 0 #fff,0 4px 15px #1c517c0c,0 1px 3px #23649a08;
+  --workspace-icon-tile: linear-gradient(145deg,#e9f6ff,#ddecfa);
+  --workspace-label: #345d79;
+}
+.app.dark {
+  --workspace-glass: linear-gradient(145deg,#22364b,#1b2b3e 55%,#193047);
+  --workspace-glass-border: #344b62;
+  --workspace-glass-shadow: inset 0 1px 0 #ffffff11,0 5px 17px #0002;
+  --workspace-icon-tile: linear-gradient(145deg,#2c4b69,#213a53);
+  --workspace-label: #b4cde4;
+}
+.app svg.lucide {stroke-width:1.7}
+.app .add-fab svg.lucide {stroke-width:1.8}
+.app :is(.note-card,.collection-card,.folder-card,.folder-tree-row,.template-card,.calendar-card,.day-card,.managed-task,.task-summary>div,.task-create-form,.activity-row,.settings-profile,.profile-name-form,.cloud-card,.p7-panel,.p7-drawing,.setting-row,.storage-info,.empty,.search-row,.productivity-tabs,.notification-panel,.editor-card,.editor-titlecard,.modal,.reminder-row,.folder-context,.collection-notice) {
+ background:var(--workspace-glass);
+ border:1px solid var(--workspace-glass-border);
+ box-shadow:var(--workspace-glass-shadow);
+}
+.app :is(.note-card,.folder-card,.template-card,.setting-row,.activity-row,.collection-card):hover {border-color:#8fc8f0}
+.app .header-profile-name {display:flex;flex-direction:column;align-items:flex-start;gap:3px;line-height:1.2;padding:4px 0;max-width:min(400px,68vw);min-width:0}
+.app .header-profile-title {max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.app .header-profile-subtitle {font-weight:450;font-size:.72rem;color:var(--workspace-label);white-space:nowrap;line-height:1.25}
+.app .greeting {margin-top:15px}
+.app .home-banner {box-shadow:inset 0 1px 0 #ffffff55,0 7px 20px #2b7db51b}
+.app .home-banner-slide.ocean {background:linear-gradient(116deg,#176cbc,#249ae2 68%,#79d4ff)}
+.app .home-banner-slide.indigo {background:linear-gradient(116deg,#4665ba,#728bdc 68%,#b5c4ff)}
+.app .home-banner-slide.teal {background:linear-gradient(116deg,#147a91,#32aeb5 68%,#99e8e6)}
+.app .home-banner-slide.plum {background:linear-gradient(116deg,#7b58b7,#a17edb 68%,#d4c5ff)}
+.app .home-banner-slide.sky {background:linear-gradient(116deg,#256bb6,#48a3d9 68%,#b2e6ff)}
+.app .home-banner-copy {text-shadow:none;max-width:65%}
+.app .home-banner-haze {background:linear-gradient(150deg,#ffffff18,transparent 50%,#ffffff1f);pointer-events:none}
+.app .home-banner-haze:after,.app .home-banner-slide:after {display:none}
+.app .home-banner-art {width:36%;max-width:340px;right:0;overflow:hidden;display:block}
+.app .banner-glass-art {width:100%;height:auto;position:absolute;right:-15%;bottom:-65%;min-width:220px;opacity:.94;pointer-events:none}
+.app .home-banner-copy p {color:#fff}
+.app .template-card {padding:15px;gap:8px;border-radius:15px}
+.app .template-card strong {line-height:1.35}
+.app .template-card p {line-height:1.5}
+.app .template-card>span {margin-top:auto}
+.app .list-preview-actions {display:flex;justify-content:center;margin:12px 0 4px}
+.app .list-preview-button {display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 15px;border-radius:20px;font-size:.78rem;font-weight:600;color:var(--blue);background:var(--workspace-glass);border:1px solid var(--workspace-glass-border);box-shadow:var(--workspace-glass-shadow)}
+.app .list-preview-button .up {transform:rotate(180deg)}
+.app .settings {max-width:760px;margin-inline:auto;display:flow-root}
+.app .settings-heading {font-size:.94rem;font-weight:650;letter-spacing:-.1px;margin:22px 0 10px!important;color:var(--text)}
+.app .settings-heading:first-child {margin-top:4px!important}
+.app .settings-profile {gap:15px;padding:16px;margin:0 0 10px;border-radius:16px;align-items:flex-start}
+.app .settings-profile h2 {font-size:1.06rem;line-height:1.3;margin:0}
+.app .settings-profile p {line-height:1.5;margin:4px 0}
+.app .settings-profile .settings-avatar {width:64px;height:64px;flex:none}
+.app .profile-name-form {margin:0 0 16px;padding:16px;border-radius:16px;gap:9px}
+.app .profile-name-form input {min-height:40px;background:var(--surface);border-color:var(--workspace-glass-border)}
+.app .cloud-card,.app .p7-preferences {padding:16px;border-radius:16px;margin-bottom:12px}
+.app .p7-preferences {gap:12px}
+.app .p7-preferences select {min-height:42px;background:var(--surface);border-color:var(--workspace-glass-border)}
+.app .setting-row {min-height:67px;gap:12px;padding:11px 14px;margin-bottom:8px;border-radius:14px}
+.app .setting-row>svg:first-child {width:37px;height:37px;padding:9px;flex:none;background:var(--workspace-icon-tile);border-radius:11px;box-sizing:border-box;color:var(--blue)}
+.app .setting-row>div {flex:1;min-width:0;font-weight:600;line-height:1.3}
+.app .setting-row p {margin:4px 0 0;font-weight:400;font-size:.76rem;line-height:1.4}
+.app .setting-row .switch {flex:none;margin-left:auto}
+.app .setting-row.signout-row>svg:first-child {color:#d15353}
+.app .storage-info {border-radius:12px;line-height:1.5;margin-top:12px}
+.app .storage-info svg {flex:none}
+@media(max-width:600px){
+ .app .home-banner-copy {max-width:68%}
+ .app .home-banner-art {width:39%;right:0}
+ .app .banner-glass-art {min-width:166px;width:125%;right:-31%;bottom:-39%}
+ .app .template-card {padding:12px;gap:7px}
+ .app .settings-profile,.app .profile-name-form,.app .cloud-card,.app .p7-preferences {padding:13px}
+ .app .setting-row {padding:10px 11px;min-height:64px;gap:10px}
+ .app .settings-profile .settings-avatar {width:54px;height:54px}
+ .app .header-profile-name {max-width:64vw}
+}
+@media(max-width:350px){
+ .app .home-banner-copy {max-width:72%}
+ .app .banner-glass-art {right:-40%;opacity:.76}
+ .app .header-profile-subtitle {font-size:.67rem}
+}
+/* The profile form must shrink below the intrinsic input width on small phones. */
+.app .profile-name-form {grid-template-columns:minmax(0,1fr)}
+.app .profile-name-form>div {min-width:0}
+.app .profile-name-form input {flex:1 1 0;width:0}
