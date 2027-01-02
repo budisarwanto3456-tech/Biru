@@ -138,13 +138,17 @@
 .biru-auth{padding:12px 20px;min-height:100dvh;background:radial-gradient(ellipse at 47% 20%,#f6fcff 0%,#d5efff 42%,#a3d4fc 100%);overflow-x:hidden}
 .biru-auth[data-mode=register]{background:radial-gradient(ellipse at 42% 15%,#f9fcff 0%,#dcecff 43%,#afcbf7 100%)}
 .biru-auth-shell{display:flex;flex-direction:column;width:min(100%,455px);min-height:0;border:0;border-radius:0;overflow:visible;background:transparent;box-shadow:none}
-.biru-auth-stage,.biru-auth[data-mode=register] .biru-auth-stage{height:252px;min-height:0;flex:none;padding:0;display:block;overflow:visible;background:transparent;isolation:auto;z-index:3;pointer-events:none}
+.biru-auth-stage,.biru-auth[data-mode=register] .biru-auth-stage{height:252px;min-height:0;flex:none;padding:0;display:block;overflow:visible;background:transparent;isolation:auto;z-index:auto;pointer-events:none}
 .biru-auth-cloud{display:none}
 .biru-auth-brand{left:50%;top:0;transform:translateX(-50%);z-index:6;pointer-events:auto}
 .biru-auth-brand a{display:block;border-radius:8px;padding:2px 5px}
 .biru-auth-brand img{width:122px}
-.biru-mascot-scene{position:absolute;bottom:0;left:50%;transform:translate(-50%,7.5%);width:340px;height:206px;max-width:100%;margin:0;isolation:isolate;pointer-events:none}
-.biru-mascot-character{border-radius:30px;pointer-events:auto}
+.biru-mascot-scene{position:absolute;bottom:0;left:0;right:0;transform:none;width:340px;height:206px;max-width:100%;margin:0 auto;isolation:auto;pointer-events:none}
+/* Layering is intentional: the body is behind the opaque form, not cropped
+   at its edge. Only the animated hands/celebration medal sit in front. */
+.biru-mascot-character,.biru-mascot-front{position:absolute;top:7.5%;left:0;width:100%;height:100%}
+.biru-mascot-character{z-index:1;border-radius:30px;pointer-events:auto}
+.biru-mascot-front{z-index:3;pointer-events:none}
 .biru-mascot-shadow{display:none}
 .biru-mascot-rig{transform-origin:50% 88%;animation:biru-peek-breath 5.5s ease-in-out infinite}
 @keyframes biru-peek-breath{0%,100%{transform:translateY(0) rotate(-.35deg) scale(1,.998)}50%{transform:translateY(-2.2px) rotate(.35deg) scale(1.008,1.005)}}
