@@ -1,5 +1,5 @@
-const CACHE='biru-notes-p16-landing';
-const shell=['/','/app/','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
+const CACHE='biru-notes-p17-landing';
+const shell=['/','/landing/styles.css','/landing/script.js','/landing/assets/biru-icon.png','/landing/assets/hero-glass.webp','/landing/assets/gsap.min.js','/landing/assets/ScrollTrigger.min.js','/app/','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
 const isStatic=path=>path.startsWith('/_next/static/')||shell.includes(path);
 const safeResponse=response=>response.ok&&!response.redirected&&response.type!=='opaqueredirect'&&new URL(response.url,self.location.origin).origin===self.location.origin;
 
@@ -9,7 +9,7 @@ self.addEventListener('install',event=>{
     await Promise.all(shell.map(async path=>{
       const response=await fetch(path,{cache:'reload'});
       if(!safeResponse(response))throw Error('Biru shell unavailable');
-      if(path==='/'||path==='/app/'){
+      if(path==='/app/'){
         const html=await response.clone().text();
         if(!html.includes('/_next/static/'))throw Error('Biru shell unavailable');
       }

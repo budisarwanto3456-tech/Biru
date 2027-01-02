@@ -3,6 +3,10 @@ import {resolve,relative,join} from 'node:path';
 import {build} from 'esbuild';
 const out=resolve('out'),files={};
 async function walk(dir){for(const f of await readdir(dir,{withFileTypes:true})){const p=join(dir,f.name);if(f.isDirectory())await walk(p);else files['/'+relative(out,p).replaceAll('\\','/')]=(await readFile(p)).toString('base64')}}
+// Preserve the original landing HTML at both the public root and /landing/.
+await copyFile(join(out,'landing/index.html'),join(out,'index.html'));
+await mkdir(join(out,'landing/assets'),{recursive:true});
+for(const name of ['gsap.min.js','ScrollTrigger.min.js'])await copyFile(resolve('node_modules/gsap/dist',name),join(out,'landing/assets',name));
 await walk(out);
 await writeFile('worker/assets.generated.mjs','export default '+JSON.stringify(files)+';\n');
 try{
