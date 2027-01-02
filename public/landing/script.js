@@ -34,29 +34,25 @@ wireTabs($$('[data-platform]'),b=>{$('#install-steps').replaceChildren(...platfo
 
 // Duplicate the three existing previews only for a seamless, hidden wraparound.
 const scene=$('.hero-scene'),originals=[...scene.querySelectorAll(':scope > .device-card')];
-const fade=scene.querySelector('.hero-bottom-fade'),cards=[...originals];
-for(const original of originals){const clone=original.cloneNode(true);clone.dataset.clone='true';clone.setAttribute('aria-hidden','true');scene.insertBefore(clone,fade);cards.push(clone)}
+const cards=[...originals];
+for(const original of originals){const clone=original.cloneNode(true);clone.dataset.clone='true';clone.setAttribute('aria-hidden','true');scene.append(clone);cards.push(clone)}
 let current=1,gesture=null,hovered=false,focusPaused=false,userPaused=false,visible=true,timer=0;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'),controls=$('.hero-controls'),auto=$('.hero-auto');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const AUTOPLAY_MS=5500;
 function showSlide(next){current=((next%cards.length)+cards.length)%cards.length;cards.forEach((card,index)=>{let slot=(index-current+cards.length)%cards.length;if(slot>2)slot-=cards.length;card.dataset.slot=slot;card.style.setProperty('--slot',slot);card.style.setProperty('--center',slot===0?1:0);card.setAttribute('aria-hidden',String(slot!==0))})}
 function schedule(){clearTimeout(timer);if(userPaused||reduced.matches||document.hidden||hovered||focusPaused||!visible||gesture)return;timer=setTimeout(()=>{showSlide(current+1);schedule()},AUTOPLAY_MS)}
 function advance(delta){showSlide(current+delta);schedule()}
 showSlide(current);
 scene.classList.add('hero-carousel-ready');
-const arrows=$$('.hero-arrow');arrows[0].addEventListener('click',()=>advance(-1));arrows[1].addEventListener('click',()=>advance(1));
-auto.addEventListener('click',()=>{userPaused=!userPaused;auto.setAttribute('aria-pressed',String(userPaused));auto.setAttribute('aria-label',userPaused?'Lanjutkan slide otomatis':'Jeda slide otomatis');schedule()});
-function refreshReduced(){auto.hidden=reduced.matches;schedule()}
-reduced.addEventListener('change',refreshReduced);refreshReduced();
-for(const region of [scene,controls]){
- region.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule()}});
- region.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;schedule()}});
- region.addEventListener('focusin',()=>{focusPaused=!!document.activeElement?.matches(':focus-visible');schedule()});
- region.addEventListener('focusout',()=>{focusPaused=false;schedule()});
-}
+// Keep the hero visually clean. Touch, mouse and keyboard provide all manual navigation.
+reduced.addEventListener('change',schedule);
+scene.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule()}});
+scene.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;schedule()}});
+scene.addEventListener('focusin',()=>{focusPaused=!!document.activeElement?.matches(':focus-visible');schedule()});
+scene.addEventListener('focusout',()=>{focusPaused=false;schedule()});
 document.addEventListener('visibilitychange',schedule);
 if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{threshold:.15}).observe(scene)}
-scene.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}});
+scene.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();advance(e.key==='ArrowRight'?1:-1)}else if(e.key===' '){e.preventDefault();userPaused=!userPaused;focusPaused=false;schedule()}});
 scene.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;gesture={x:e.clientX,y:e.clientY,id:e.pointerId};scene.setPointerCapture(e.pointerId);schedule()});
 scene.addEventListener('pointermove',e=>{if(!gesture||gesture.id!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){scene.classList.add('is-dragging');scene.style.setProperty('--drag-x',Math.max(-120,Math.min(120,dx))+'px')}});
 function finishGesture(e,cancel=false){if(!gesture||gesture.id!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;scene.classList.remove('is-dragging');scene.style.setProperty('--drag-x','0px');if(!cancel&&Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2)advance(dx<0?1:-1);else schedule()}
