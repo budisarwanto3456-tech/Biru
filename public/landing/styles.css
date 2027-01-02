@@ -70,3 +70,8 @@ body{font-weight:400}.hero h1{font-weight:500;letter-spacing:-.057em}.hero h1 sp
 @media(max-width:850px){.hero-scene{height:285px;min-height:285px}}
 @media(max-width:640px){.hero{padding-bottom:0}.hero-scene{height:268px;min-height:268px;flex:none;overflow:visible}.hero-scene>.device-card{transform:translateX(calc(-50% + var(--slot,0)*var(--slide-spread) + var(--drag-x))) translateY(calc(64px + var(--center,0)*-57px)) rotate(calc(var(--slot,0)*3deg))}.hero>.hero-bottom-fade{height:115px}.hero>.hero-caption{display:none}}
 @media(max-width:365px){.hero-scene{height:256px;min-height:256px}}
+
+/* New supplied Biru wordmark, without restructuring the landing layout. */
+.brand .biru-wordmark{display:block;width:130px;height:auto;border:0;border-radius:0;box-shadow:none;object-fit:contain}
+.footer-brand .biru-wordmark{width:115px}
+@media(max-width:640px){.brand .biru-wordmark{width:104px;height:auto}.footer-brand .biru-wordmark{width:98px}}

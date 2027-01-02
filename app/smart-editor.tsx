@@ -14,11 +14,11 @@ import TableHeader from '@tiptap/extension-table-header';
 import Placeholder from '@tiptap/extension-placeholder';
 import TextAlign from '@tiptap/extension-text-align';
 import Link from '@tiptap/extension-link';
-import {Bold,Italic,Underline as UnderlineIcon,Strikethrough,Highlighter,Heading1,Heading2,Heading3,Type,List,ListOrdered,ListChecks,Quote,Code2,Minus,ImagePlus,Table2,Link2,Undo2,Redo2,AlignLeft,AlignCenter,AlignRight,ChevronDown,Plus,Trash2,Rows3,Columns3,Unlink,RemoveFormatting,LoaderCircle,Check, X} from 'lucide-react';
-import type {LucideIcon} from 'lucide-react';
+import {Bold,Italic,Underline as UnderlineIcon,Strikethrough,Highlighter,Heading1,Heading2,Heading3,Type,List,ListOrdered,ListChecks,Quote,Code2,Minus,ImagePlus,Table2,Link2,Undo2,Redo2,AlignLeft,AlignCenter,AlignRight,ChevronDown,Plus,Trash2,Rows3,Columns3,Unlink,RemoveFormatting,LoaderCircle,Check, X} from './biru-icons';
+import type {LucideIcon} from './biru-icons';
 import SmartTools from './smart-tools';
 import Drawing from './drawing';
-import {PenLine} from 'lucide-react';
+import {PenLine} from './biru-icons';
 import {textContent} from './smart-model';
 
 const MAX_FILE=16*1024*1024;

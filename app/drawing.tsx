@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {Pen, Eraser, Undo2, Trash2, X, Check} from 'lucide-react';
+import {Pen, Eraser, Undo2, Trash2, X, Check} from './biru-icons';
 type Point={x:number;y:number};type Stroke={color:string;size:number;points:Point[]};
 const colors=['#193351','#087bdf','#e05465','#269e8b','#8864d8','#e39b35'];
 export default function Drawing({onSave,onClose}:{onSave:(src:string)=>void;onClose:()=>void}){

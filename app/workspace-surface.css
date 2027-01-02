@@ -83,3 +83,26 @@
 .app .profile-name-form {grid-template-columns:minmax(0,1fr)}
 .app .profile-name-form>div {min-width:0}
 .app .profile-name-form input {flex:1 1 0;width:0}
+
+/* Biru duotone vector family. The ink is dark blue, highlights are glass blue.
+   Keep intentional state/semantic colors and white icons on primary buttons. */
+.app,.biru-auth {--biru-icon-ink:#2b537b;--biru-icon-tint:#8ecbf3;--biru-icon-light:#dfedfa}
+.app.dark {--biru-icon-ink:#b6dafa;--biru-icon-tint:#3678b7;--biru-icon-light:#284360}
+.app svg.lucide,.biru-auth svg.lucide {stroke:var(--biru-icon-ink);stroke-width:1.55}
+.biru-icon-fill{fill:var(--biru-icon-tint,#8ecbf3)}
+.biru-icon-soft{fill:var(--biru-icon-light,#dfedfa)}
+.lucide[fill=currentColor] .biru-icon-fill,.lucide[fill=currentColor] .biru-icon-soft{fill:currentColor}
+.app :is(.primary,.add-fab,.filter-button,.new-side,.active) svg.lucide,.biru-auth .biru-auth-submit svg.lucide{stroke:currentColor;--biru-icon-tint:#b6e2ff;--biru-icon-light:#ffffff70}
+.app :is(.primary,.add-fab,.filter-button,.new-side) svg.lucide,.biru-auth .biru-auth-submit svg.lucide{--biru-icon-tint:#ffffff85;--biru-icon-light:#ffffff44}
+.app .add-fab svg.lucide{stroke-width:1.55}
+.app :is(.destructive,.danger,.signout-row,.save-error,.saving-status,.favorite-indicator,.is-pinned) svg.lucide,.app svg.favorite-indicator,.biru-auth-error svg.lucide,.biru-auth-rule[data-valid=true] svg.lucide{stroke:currentColor}
+.app .biru-workspace-wordmark{width:115px;height:auto;max-width:calc(100% - 36px);object-fit:contain;flex:none}
+.app.dark .biru-workspace-wordmark{background:#e7f3ff;padding:5px 7px;border-radius:8px}
+.app-loading .biru-brand-mark{background:#fff;box-shadow:0 5px 20px #2978c326;border:1px solid #d7e9f8}
+.app-loading .biru-brand-mark img{width:25px;height:auto}
+.app .header-avatar:has(.default-brand-avatar){background:#fff}
+.default-brand-avatar{width:52%;height:70%;object-fit:contain;display:block}
+/* Distinguish action state from the duotone decoration. */
+.app .bookmark:not(.is-pinned) .biru-icon-fill{fill:none}
+.app .bookmark.is-pinned .biru-icon-fill{fill:currentColor}
+.app .profile-avatar:has(.default-brand-avatar){background:#fff}
