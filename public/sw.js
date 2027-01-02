@@ -1,5 +1,5 @@
-const CACHE='biru-notes-p21-identity';
-const shell=['/','/landing/styles.css','/landing/script.js','/landing/assets/biru-icon.png','/landing/assets/hero-glass.webp','/landing/assets/gsap.min.js','/landing/assets/ScrollTrigger.min.js','/app/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/brand/biru-app-192.png','/brand/biru-app-512.png','/brand/favicon.png','/brand/biru-mark.webp','/brand/biru-wordmark.webp','/mascot/idle.webp','/mascot/wave.webp','/mascot/write.webp','/mascot/happy.webp','/mascot/privacy.webp','/mascot/curious.webp'];
+const CACHE='biru-notes-p22-articulated-mascot';
+const shell=['/','/landing/styles.css','/landing/script.js','/landing/assets/biru-icon.png','/landing/assets/hero-glass.webp','/landing/assets/gsap.min.js','/landing/assets/ScrollTrigger.min.js','/app/','/manifest.webmanifest','/icon-192.png','/icon-512.png','/brand/biru-app-192.png','/brand/biru-app-512.png','/brand/favicon.png','/brand/biru-mark.webp','/brand/biru-wordmark.webp','/mascot/idle.webp'];
 const isStatic=path=>path.startsWith('/_next/static/')||shell.includes(path);
 const safeResponse=response=>response.ok&&!response.redirected&&response.type!=='opaqueredirect'&&new URL(response.url,self.location.origin).origin===self.location.origin;
 
