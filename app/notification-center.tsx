@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {Bell,Clock3,ChevronRight,X} from 'lucide-react';
+import {Bell,Clock3,ChevronRight,X} from './biru-icons';
 import type {Note} from './organize';
 export function scheduledReminders(notes:Note[]){return notes.filter(n=>!n.archivedAt&&!n.trashedAt&&typeof n.reminderAt==='number'&&Number.isFinite(n.reminderAt)&&n.reminderAt>0).sort((a,b)=>a.reminderAt!-b.reminderAt!)}
 export default function NotificationCenter({notes,onOpen,onAgenda}:{notes:Note[];onOpen:(id:string)=>void;onAgenda:()=>void}){

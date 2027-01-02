@@ -1,6 +1,6 @@
 'use client';
 import {useRef,useState} from 'react';
-import {Lock,Unlock,History,Paperclip,Download,FileText,Trash2,Plus,Check,LoaderCircle,Printer,FileDown} from 'lucide-react';
+import {Lock,Unlock,History,Paperclip,Download,FileText,Trash2,Plus,Check,LoaderCircle,Printer,FileDown} from './biru-icons';
 import type {Note,NoteVersion} from './organize';
 import {readAttachment,attachmentBlob,downloadBlob,fileName,taskLines,MAX_ATTACHMENT,MAX_ATTACHMENTS_TOTAL,lockNote,unlockNote,addVersion} from './advanced-model';
 import {plainText} from './smart-model';

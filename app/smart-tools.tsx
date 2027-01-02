@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {Mic,ScanText,AlignLeft,WandSparkles,Sparkles,Square,Camera,ImagePlus,X,LoaderCircle,Plus,Copy} from 'lucide-react';
+import {Mic,ScanText,AlignLeft,WandSparkles,Sparkles,Square,Camera,ImagePlus,X,LoaderCircle,Plus,Copy} from './biru-icons';
 import {summarizeLocal,tidyLocal} from './smart-model';
 import type {Worker} from 'tesseract.js';
 export type SmartMode='voice'|'ocr'|'summary'|'tidy';

@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
-import {CalendarDays,ChevronLeft,ChevronRight,ChevronDown,Plus,ListChecks,LayoutTemplate,Clock3,Bell,BellRing,NotebookPen,CheckCircle2,Flag,Search,ArrowUpRight,FileText,Briefcase,Sun,Lightbulb,BookOpen,CalendarCheck,History,Check,X,MoreHorizontal} from 'lucide-react';
+import {CalendarDays,ChevronLeft,ChevronRight,ChevronDown,Plus,ListChecks,LayoutTemplate,Clock3,Bell,BellRing,NotebookPen,CheckCircle2,Flag,Search,ArrowUpRight,FileText,Briefcase,Sun,Lightbulb,BookOpen,CalendarCheck,History,Check,X,MoreHorizontal} from './biru-icons';
 import type {Note,Priority,Task} from './organize';
 import {agendaEntries,dateFromKey,localDate,monthCells,taskRows,TEMPLATES,priorityLabel,type TaskFilter,type Template} from './productivity-model';
 export type ProductivityTab='calendar'|'tasks'|'templates'|'activity';
