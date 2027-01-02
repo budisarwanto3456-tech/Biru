@@ -5,6 +5,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "keep_vars": true,
+  "ai": {"binding": "AI"},
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
