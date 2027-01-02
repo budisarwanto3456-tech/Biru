@@ -143,21 +143,21 @@
 .biru-auth-brand{left:50%;top:0;transform:translateX(-50%);z-index:6;pointer-events:auto}
 .biru-auth-brand a{display:block;border-radius:8px;padding:2px 5px}
 .biru-auth-brand img{width:122px}
-.biru-mascot-scene{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);width:340px;height:206px;max-width:100%;margin:0;isolation:isolate;pointer-events:none}
+.biru-mascot-scene{position:absolute;bottom:0;left:50%;transform:translate(-50%,7.5%);width:340px;height:206px;max-width:100%;margin:0;isolation:isolate;pointer-events:none}
 .biru-mascot-character{border-radius:30px;pointer-events:auto}
 .biru-mascot-shadow{display:none}
 .biru-mascot-rig{transform-origin:50% 88%;animation:biru-peek-breath 5.5s ease-in-out infinite}
 @keyframes biru-peek-breath{0%,100%{transform:translateY(0) rotate(-.35deg) scale(1,.998)}50%{transform:translateY(-2.2px) rotate(.35deg) scale(1.008,1.005)}}
 .biru-rig-body{transform-origin:221px 265px;transition:transform .42s cubic-bezier(.2,.75,.25,1)}
 .biru-rig-arm{transition:transform .62s cubic-bezier(.22,.8,.23,1.04)}
-.biru-rig-arm.arm-left{transform:rotate(-12deg) scaleY(.55)}
-.biru-rig-arm.arm-right{transform:rotate(12deg) scaleY(.55)}
+.biru-rig-arm.arm-left{transform:rotate(-9deg) scaleY(.78)}
+.biru-rig-arm.arm-right{transform:rotate(9deg) scaleY(.78)}
 .biru-mascot-scene[data-mood=idle]:not([data-wave=true]) .arm-left{animation:biru-grip-left 5.5s ease-in-out infinite}
 .biru-mascot-scene[data-mood=idle]:not([data-wave=true]) .arm-right{animation:biru-grip-right 5.5s ease-in-out infinite}
-@keyframes biru-grip-left{0%,100%{transform:rotate(-12deg) scaleY(.55)}50%{transform:rotate(-8deg) scaleY(.58)}}
-@keyframes biru-grip-right{0%,100%{transform:rotate(12deg) scaleY(.55)}50%{transform:rotate(8deg) scaleY(.58)}}
+@keyframes biru-grip-left{0%,100%{transform:rotate(-9deg) scaleY(.78)}50%{transform:rotate(-7deg) scaleY(.8)}}
+@keyframes biru-grip-right{0%,100%{transform:rotate(9deg) scaleY(.78)}50%{transform:rotate(7deg) scaleY(.8)}}
 .biru-mascot-scene[data-wave=true] .arm-right{animation:biru-peek-wave 1.35s cubic-bezier(.25,.7,.3,1) both}
-@keyframes biru-peek-wave{0%,100%{transform:rotate(12deg) scaleY(.55)}25%,50%,75%{transform:rotate(-120deg) scaleY(.91)}37%,62%{transform:rotate(-92deg) scaleY(.85)}}
+@keyframes biru-peek-wave{0%,100%{transform:rotate(9deg) scaleY(.78)}25%,50%,75%{transform:rotate(-120deg) scaleY(.91)}37%,62%{transform:rotate(-92deg) scaleY(.85)}}
 .biru-rig-blink{animation:biru-peek-blink 6.4s infinite}
 @keyframes biru-peek-blink{0%,37%,41%,44%,48%,91%,95%,100%{transform:scaleY(1)}39%,46%,93%{transform:scaleY(.035)}}
 .biru-mascot-scene[data-mood=happy] .arm-left{transform:rotate(-76deg) scaleY(.94)}
@@ -184,7 +184,7 @@
  .biru-auth-shell{width:min(100%,420px);min-height:0;overflow:visible}
  .biru-auth-stage,.biru-auth[data-mode=register] .biru-auth-stage{height:clamp(165px,29dvh,238px);min-height:0}
  .biru-auth-brand img{width:104px}
- .biru-mascot-scene{width:clamp(245px,41dvh,334px);height:auto;aspect-ratio:420/254;bottom:-13px}
+ .biru-mascot-scene{width:clamp(245px,41dvh,334px);height:auto;aspect-ratio:420/254;bottom:0}
  .biru-auth-card{padding:27px 23px 17px;border-radius:25px;justify-content:center}
  .biru-auth-card h2{font-size:25px}
  .biru-auth-card p{margin-bottom:16px}
@@ -195,7 +195,7 @@
 @media(max-width:700px) and (max-height:680px){
  .biru-auth{padding-block:5px}
  .biru-auth-stage,.biru-auth[data-mode=register] .biru-auth-stage{height:166px}
- .biru-mascot-scene{width:242px;bottom:-10px}
+ .biru-mascot-scene{width:242px;bottom:0}
  .biru-auth-brand img{width:89px}
  .biru-auth-card{padding:22px 18px 13px}
  .biru-auth-card h2{font-size:23px}
@@ -211,3 +211,23 @@
 /* Very short viewport (keyboard/landscape): preserve access to all fields rather than clipping. */
 @media(max-height:480px){.biru-auth{align-items:flex-start}.biru-auth-stage{height:145px!important}.biru-mascot-scene{width:205px!important;height:auto;aspect-ratio:420/254}.biru-auth-card{padding:20px 20px 12px}}
 @media(prefers-reduced-motion:reduce){.biru-rig-arm,.biru-rig-blink,.biru-rig-gaze,.biru-rig-body,.biru-mascot-rig,.biru-mascot-medal{animation:none!important;transition:none!important}}
+
+/* The wrist stays joined to the original clay body; rounded fingertips fold over
+   the front of the form, with a soft contact shadow rather than floating above it. */
+.biru-rig-fingers{opacity:0;transition:opacity .24s ease}
+.biru-mascot-scene:is([data-mood=idle],[data-mood=email],[data-mood=thinking],[data-mood=error]) .biru-rig-fingers{opacity:1}
+.biru-mascot-scene[data-wave=true] .arm-right .biru-rig-fingers{opacity:0}
+.biru-mascot-scene:is([data-mood=idle],[data-mood=email],[data-mood=thinking],[data-mood=error]) .biru-rig-arm{filter:drop-shadow(0 3px 2px #23539836)}
+
+@media(min-width:701px) and (max-height:740px){
+ .biru-auth-stage,.biru-auth[data-mode=register] .biru-auth-stage{height:188px}
+ .biru-auth-brand img{width:98px}
+ .biru-mascot-scene{width:250px;height:151px}
+ .biru-auth-card{padding:26px 29px 16px}
+ .biru-auth-card h2{font-size:25px}
+ .biru-auth-card p{margin-bottom:13px}
+ .biru-auth-card form{gap:8px}
+ .biru-auth-card input,.biru-auth-submit{height:44px;min-height:44px}
+ .biru-auth-switch{margin-top:8px;padding:5px 4px}
+ .biru-auth-secondary{margin-top:0}
+}

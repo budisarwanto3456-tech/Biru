@@ -62,8 +62,8 @@ if(window.gsap&&window.ScrollTrigger){
   gsap.utils.toArray('.section-head,.showcase,.privacy-scene,.install-copy,.phone-stage,.final-cta').forEach(el=>gsap.fromTo(el,{opacity:0,y:16},{opacity:1,y:0,duration:.65,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 94%',once:true}}));
  });
  media.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)',()=>{
-  // Pin the original editor/agenda showcase only briefly, without introducing new content.
-  gsap.to('.editor-showcase .fine-grid',{opacity:.65,scrollTrigger:{trigger:'.editor-showcase',start:'top 20%',end:'+=160',pin:'.editor-showcase',scrub:.5}});
+  // Keep the editor in document flow. Never pin a node that is also scroll-revealed.
+  gsap.to('.editor-showcase .fine-grid',{opacity:.65,scrollTrigger:{trigger:'.editor-showcase',start:'top 90%',end:'bottom 25%',scrub:.5}});
   gsap.to('.phone-stage .phone',{rotation:0,scrollTrigger:{trigger:'.install-section',start:'top 65%',end:'bottom 70%',scrub:.75}});
  });
 }

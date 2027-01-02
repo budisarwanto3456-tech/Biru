@@ -22,7 +22,7 @@ test('the three carousel cards have persistent phone frames and no menu toggle',
  assert.ok(!html.includes('id="menu-button"')&&!script.includes('toggleMenu'));
  assert.match(css,/\.hero-scene>\.device-card,\.hero-scene>\.device-card\[data-slot="0"\]\{border:5px/);
  assert.match(css,/\.hero-scene>\.device-card::before/);
- assert.ok(css.includes('biru-ocean-drift 26s')&&css.includes('prefers-reduced-motion'));
+ assert.ok(css.includes('biru-ocean-drift 9s')&&css.includes('prefers-reduced-motion'));
  assert.ok(html.includes('biru-icon-fill')&&html.includes('biru-icon-soft'));
  assert.ok(script.includes("has('landing')"));
 });
@@ -32,4 +32,11 @@ test('auth logo opens landing even in installed PWA and success medal is in masc
  assert.ok(mascot.includes('peek-body')&&mascot.includes('biru-mascot-medal')&&mascot.includes('success-tick'));
  assert.ok(!gate.includes('biru-auth-success-icon'));
  assert.ok(mascot.includes("addEventListener('pointermove'")&&mascot.includes("addEventListener('pointerdown'")&&mascot.includes("e.pointerType!=='mouse'"));
+});
+
+test('demo never pins over hero and mobile header hides links',()=>{
+ const css=read('public/landing/styles.css'),script=read('public/landing/script.js'),mascot=read('app/auth-mascot.tsx'),motion=read('app/auth-motion.css');
+ assert.ok(!script.includes("pin:'.editor-showcase'"));
+ assert.match(css,/\.hero-nav\{grid-template-columns:1fr;gap:9px\}\s*\.desktop-nav\{display:none\}/);
+ assert.ok(mascot.includes('biru-rig-fingers')&&motion.includes('scaleY(.78)'));
 });

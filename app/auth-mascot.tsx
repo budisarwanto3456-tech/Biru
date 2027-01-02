@@ -47,7 +47,7 @@ export default function AuthMascot({mood,gaze=0}:{mood:MascotMood;gaze?:number})
    <svg className="biru-mascot-rig" viewBox="0 42 420 254" aria-hidden="true" focusable="false">
     <defs>
      <clipPath id={ids('body')}><path d="M0 0H420V210H350C349 235 343 261 337 280C325 309 302 319 269 319H157C133 318 114 304 102 285C93 268 90 244 88 210H0Z"/></clipPath>
-     <clipPath id={ids('peek-body')}><rect width="420" height="282"/></clipPath><clipPath id={ids('feet')}><path d="M141 304H208Q215 327 210 343Q208 358 181 359H156Q134 359 134 341ZM231 304H301Q309 324 308 342Q306 358 280 359H255Q230 358 230 340Z"/></clipPath>
+     <clipPath id={ids('peek-body')}><rect width="420" height="286"/></clipPath><clipPath id={ids('feet')}><path d="M141 304H208Q215 327 210 343Q208 358 181 359H156Q134 359 134 341ZM231 304H301Q309 324 308 342Q306 358 280 359H255Q230 358 230 340Z"/></clipPath>
      <linearGradient id={ids('face-left')} x1="0" y1="0" x2=".12" y2="1"><stop stopColor="#76bbfc"/><stop offset=".5" stopColor="#6aaff9"/><stop offset="1" stopColor="#5290ea"/></linearGradient>
      <linearGradient id={ids('face-right')} x1="0" y1="0" x2=".1" y2="1"><stop stopColor="#7dc0fc"/><stop offset=".5" stopColor="#72b5f9"/><stop offset="1" stopColor="#5897ee"/></linearGradient>
      <linearGradient id={ids('face-mouth')} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#72b3f9"/><stop offset="1" stopColor="#5c9bf2"/></linearGradient>
@@ -74,8 +74,8 @@ export default function AuthMascot({mood,gaze=0}:{mood:MascotMood;gaze?:number})
      <g className="biru-rig-mouth" transform="translate(223 199)"><path className="biru-rig-smile" d="M-10-2Q0 7 10-2" stroke="#173266" strokeWidth="4.8" strokeLinecap="round" fill="none"/><path className="biru-rig-joy" d="M-15-5Q0 1 15-5Q12 17 0 17Q-12 17-15-5Z" fill="#173266"/></g>
      {mood==='happy'&&<g className="biru-mascot-medal"><circle cx="221" cy="251" r="45" fill="#edfdf5" stroke="#fff" strokeWidth="3"/><circle className="success-ring" cx="221" cy="251" r="36" fill="#e4f9ed" stroke="#7fd8a4" strokeWidth="2.5"/><path className="success-tick" d="m203 250 12 12 24-26" fill="none" stroke="#13854c" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/></g>}
      {/* Two independently animated arms. The rounded tip is the hand. */}
-     <g transform="translate(101 228)"><g className="biru-rig-arm arm-left"><path d="M-16-4C-27 12-26 37-25 54C-29 72-24 92-8 99C6 105 24 94 26 77C28 55 20 29 17 8C15-7-4-14-16-4Z" fill={url('arm')}/></g></g>
-     <g transform="translate(341 228)"><g className="biru-rig-arm arm-right"><path d="M-16-4C-27 12-26 37-25 54C-29 72-24 92-8 99C6 105 24 94 26 77C28 55 20 29 17 8C15-7-4-14-16-4Z" fill={url('arm')}/></g></g>
+     <g transform="translate(101 228)"><g className="biru-rig-arm arm-left"><path d="M-16-4C-27 12-26 37-25 54C-27 65-29 82-24 93C-21 101-14 106-8 103C-4 110 5 111 10 105C18 108 24 101 25 94C31 87 29 77 26 69C24 48 20 29 17 8C15-7-4-14-16-4Z" fill={url('arm')}/><g className="biru-rig-fingers" fill="none" stroke="#245bc3" strokeOpacity=".38" strokeWidth="1.8" strokeLinecap="round"><path d="M-8 103Q-10 96-8 89M10 105Q8 98 10 91M25 94Q22 88 21 85"/><path d="M-18 87Q-14 83-10 84" stroke="#c5e6ff" strokeOpacity=".45"/></g></g></g>
+     <g transform="translate(341 228)"><g className="biru-rig-arm arm-right"><path d="M-16-4C-27 12-26 37-25 54C-27 65-29 82-24 93C-21 101-14 106-8 103C-4 110 5 111 10 105C18 108 24 101 25 94C31 87 29 77 26 69C24 48 20 29 17 8C15-7-4-14-16-4Z" fill={url('arm')}/><g className="biru-rig-fingers" fill="none" stroke="#245bc3" strokeOpacity=".38" strokeWidth="1.8" strokeLinecap="round"><path d="M-8 103Q-10 96-8 89M10 105Q8 98 10 91M25 94Q22 88 21 85"/><path d="M-18 87Q-14 83-10 84" stroke="#c5e6ff" strokeOpacity=".45"/></g></g></g>
     </g>
    </svg>
   </button>
